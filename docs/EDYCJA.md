@@ -1,5 +1,11 @@
 # Edycja witryny FIBERLAN
 
+## Aktualizacja zdjęć PL/EN · 4.15.0
+
+Zaktualizuj motyw bazowy i wtyczkę FIBERLAN Core do 4.15.0. W menu **FIBERLAN** otwórz **Import fotografii FIBERLAN**, wybierz paczkę `FIBERLAN-4.15-zdjecia-PL-EN.zip`, zaznacz dopasowanie zdjęć PL/EN i kliknij **Importuj paczkę**. Paczka zawiera 21 plików WebP i ich przypisania. Biblioteka mediów zapisuje polskie i angielskie teksty alternatywne. Import możesz ponowić bez tworzenia kopii tych samych załączników. Jeżeli w trakcie importu strona była otwarta w Gutenbergu, zamknij edytor i kliknij **Zastosuj aktualne przypisania**.
+
+W Sprzęcie zdjęcie Fujikury FSM-90R i reflektometru EXFO MaxTester 720 pokazuje pełny kadr. Pozycje galerii czekające na fotografie są widoczne w edytorze. W opublikowanej galerii z przynajmniej jednym zdjęciem widoczne są wypełnione pozycje. Przypisania do nazwanych realizacji mają oznaczenie zdjęć archiwalnych, jeżeli dokładna lokalizacja ujęcia pozostaje niepotwierdzona.
+
 ## Formularz, fotografia okablowania i logotypy · 4.14.0
 
 Otwórz **FIBERLAN → Formularz**, aby ustawić odbiorcę zapytań PL i EN. Domyślny adres to **info@fiberlan.pl**. WordPress wysyła zapytanie przez skonfigurowany transport poczty. Gdy odpowiesz na otrzymaną wiadomość, odpowiedź trafi na adres podany przez klienta w formularzu.

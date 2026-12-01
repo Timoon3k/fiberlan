@@ -2154,6 +2154,30 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
 .fl-project-grid .fl-project-card { min-height: clamp(12rem,19vw,17rem); }
 .fl-project-gallery > .wp-block-image:not(.fl-photo-placeholder) { position: relative; overflow: hidden; border-radius: .2rem; margin:0; }
 .fl-project-gallery > .wp-block-image:not(.fl-photo-placeholder) img { display:block; width:100%; height:auto; aspect-ratio: 4/3; object-fit:cover; max-height:none; }
+/* Keep spare gallery slots editable without showing empty tiles in a populated gallery. */
+.wp-site-blocks .fl-project-gallery:has(> figure img:not([src$="/photo-placeholder.svg"])) > figure:has(img[src$="/photo-placeholder.svg"]) {
+  display: none;
+}
+.fl-project-gallery > .wp-block-image.is-style-fiberlan-full > img {
+  object-fit: contain;
+  background: #e6edf2;
+}
+.fl-card-image.is-style-fiberlan-full > img,
+.fl-service-card:hover .fl-card-image.is-style-fiberlan-full > img {
+  aspect-ratio: 1.89;
+  object-fit: contain;
+  scale: 1;
+}
+.fl-about-story .fl-team-photo.is-style-fiberlan-full img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.fl-equipment-item .fl-section-image.is-style-fiberlan-full img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #edf2f6;
+}
+.fl-subhero.fl-services-hero .fl-service-hero-photo.is-style-fiberlan-full img { object-fit: contain; }
 .fl-project-gallery > .wp-block-image:has(.fl-gallery-open) { cursor: zoom-in; }
 .fl-gallery-open { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:zoom-in; z-index:2; }
 .fl-gallery-open::after { content:'+'; position:absolute; right:.6rem; bottom:.6rem; display:grid; place-items:center; width:2.4rem; height:2.4rem; color:white; background:#092437dd; font-size:1.5rem; }

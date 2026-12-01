@@ -22,7 +22,7 @@ function fl_media_slots() {
 		'about:team', 'services:spawanie', 'services:instalacje', 'services:pomiary',
 		'services:lan', 'services:data-center', 'services:serwis',
 		'home:spawanie', 'home:instalacje', 'home:pomiary', 'home:lan', 'equipment:hero',
-		'services:hero', 'equipment:fluke', 'equipment:exfo', 'equipment:intro', 'projects:hero',
+		'services:hero', 'equipment:fujikura', 'equipment:fluke', 'equipment:viavi', 'equipment:exfo', 'equipment:intro', 'projects:hero',
 		'projects:gallery:0', 'projects:gallery:1', 'projects:gallery:2',
 		'projects:gallery:3', 'projects:gallery:4', 'projects:gallery:5',
 		'projects:gallery:6',
@@ -216,7 +216,11 @@ add_action( 'admin_post_fl_media_import', static function () {
 		}
 		foreach ( (array) ( $asset['slots'] ?? array() ) as $slot ) {
 			if ( in_array( $slot, fl_media_slots(), true ) ) {
-				$slots[ $slot ] = array( 'id' => (int) $id, 'transparent' => ! empty( $asset['transparent'] ) );
+				$slots[ $slot ] = array(
+					'id' => (int) $id,
+					'transparent' => ! empty( $asset['transparent'] ),
+					'full_frame' => ! empty( $asset['full_frame'] ),
+				);
 			}
 		}
 		$count++;
@@ -259,6 +263,9 @@ function fl_media_image( $asset, $lang, $class, $representative = false ) {
 	$classes = array_diff( preg_split( '/\s+/', trim( $class ) ), array( '', 'fl-photo-placeholder', 'fl-client-cutout' ) );
 	if ( ! empty( $asset['transparent'] ) ) {
 		$classes[] = 'fl-client-cutout';
+	}
+	if ( ! empty( $asset['full_frame'] ) && ! preg_grep( '/^is-style-/', $classes ) ) {
+		$classes[] = 'is-style-fiberlan-full';
 	}
 	if ( $representative ) {
 		$classes[] = 'fl-representative-photo';
@@ -307,12 +314,12 @@ function fl_media_can_replace( $block, $context, $asset ) {
 	}
 	$id = absint( $block['attrs']['id'] ?? 0 );
 	$html = $block['innerHTML'] ?? '';
-	if ( $id && $id === absint( $asset['id'] ?? 0 ) ) {
-		return false;
-	}
 	if ( ! empty( $block['attrs']['href'] ) || ! in_array( $block['attrs']['linkDestination'] ?? 'none', array( 'none', '' ), true )
 		|| false !== strpos( $html, '<a ' ) || ( false !== strpos( $html, '<figcaption' ) && ! fl_media_class( $block, 'fl-representative-photo' ) ) ) {
 		return false;
+	}
+	if ( $id && $id === absint( $asset['id'] ?? 0 ) ) {
+		return ! empty( $asset['full_frame'] ) && false === strpos( $block['attrs']['className'] ?? '', 'is-style-' );
 	}
 	$history = get_option( 'fl_media_previous_assignments', array() );
 	$attached = (string) get_attached_file( $id );
@@ -354,7 +361,9 @@ function fl_media_can_replace( $block, $context, $asset ) {
 	}
 	$starter = get_option( 'fiberlan_starter_media', array() );
 	$allowed = array(
+		'equipment:fujikura' => 'fiber-splicer-cleaver-client-photo.jpg',
 		'equipment:fluke' => 'fluke-networks-versiv-2-client-photo.jpg',
+		'equipment:viavi' => 'viavi-mpolx-client-photo.jpg',
 		'home:instalacje' => 'fluke-networks-versiv-2-client-photo.jpg',
 		'home:pomiary' => 'viavi-mpolx-client-photo.jpg',
 		'services:lan' => 'fluke-networks-versiv-2-client-photo.jpg',
@@ -519,7 +528,13 @@ function fl_media_walk( &$block, $page, $lang, $slots, &$counts, $context = '' )
 	}
 	if ( 'equipment' === $page && fl_media_class( $block, 'fl-equipment-item' ) ) {
 		$heading = fl_media_first_heading( $block );
-		$context = false !== stripos( $heading, 'EXFO' ) ? 'equipment:exfo' : ( false !== stripos( $heading, 'Fluke' ) ? 'equipment:fluke' : '' );
+		$context = '';
+		foreach ( array( 'Fujikura', 'Fluke', 'VIAVI', 'EXFO' ) as $brand ) {
+			if ( false !== stripos( $heading, $brand ) ) {
+				$context = 'equipment:' . strtolower( $brand );
+				break;
+			}
+		}
 	}
 	if ( 0 === strpos( $page, 'report:' ) && fl_media_class( $block, 'fl-case-illustration' ) ) {
 		$context = $page . ':cover';
@@ -559,6 +574,17 @@ function fl_media_walk( &$block, $page, $lang, $slots, &$counts, $context = '' )
 			fl_media_walk( $child, $page, $lang, $slots, $counts, $context );
 		}
 		unset( $child );
+	}
+	// The workshop image shows a 90R. Clarify the stock heading without touching editorial copy.
+	if ( 'equipment:fujikura' === $context && fl_media_class( $block, 'fl-equipment-item' )
+		&& 'Fujikura FSM-62S' === fl_media_first_heading( $block ) && ! empty( $slots[ $context ]['id'] ) ) {
+		$photo_id = absint( $slots[ $context ]['id'] );
+		$markup = serialize_block( $block );
+		if ( false !== strpos( get_post_meta( $photo_id, '_fl_alt_' . $lang, true ), 'FSM-90R' )
+			&& false !== strpos( $markup, 'wp-image-' . $photo_id . '"' ) ) {
+			$title = fl_text( $lang, 'Spawarki Fujikura FSM-90R i serii S', 'Fujikura FSM-90R and S-series splicers' );
+			$block = parse_blocks( str_replace( '>Fujikura FSM-62S</h2>', '>' . esc_html( $title ) . '</h2>', $markup ) )[0];
+		}
 	}
 	// Only change the old screen description in the Fluke catalogue item,
 	// not when the new image appears exclusively in the equipment hero.
