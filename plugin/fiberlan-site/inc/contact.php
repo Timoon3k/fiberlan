@@ -1,6 +1,49 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+function fl_contact_recipient() {
+	$email = get_option( 'fl_contact_recipient', 'info@fiberlan.pl' );
+	return is_string( $email ) && is_email( $email ) ? $email : 'info@fiberlan.pl';
+}
+
+add_action( 'admin_menu', static function () {
+	add_submenu_page( 'fiberlan-manager', 'Formularz kontaktowy', 'Formularz', 'manage_options', 'fiberlan-contact', 'fl_contact_settings_page' );
+}, 20 );
+
+add_action( 'admin_init', static function () {
+	register_setting( 'fl_contact_settings', 'fl_contact_recipient', array(
+		'type' => 'string',
+		'default' => 'info@fiberlan.pl',
+		'sanitize_callback' => static function ( $value ) {
+			$email = is_string( $value ) ? trim( $value ) : '';
+			if ( ! is_email( $email ) ) {
+				add_settings_error( 'fl_contact_recipient', 'fl_invalid_recipient', 'Wpisz poprawny adres e-mail. Zachowano poprzednie ustawienie.' );
+				return fl_contact_recipient();
+			}
+			return $email;
+		},
+	) );
+
+	add_settings_section( 'fl_contact_delivery', 'Odbiorca zapytań PL i EN', '__return_empty_string', 'fiberlan-contact' );
+	add_settings_field( 'fl_contact_recipient', 'Adres e-mail odbiorcy', static function () {
+		printf( '<input id="fl_contact_recipient" class="regular-text" name="fl_contact_recipient" type="email" value="%s" maxlength="254" required aria-describedby="fl-contact-delivery-description">', esc_attr( fl_contact_recipient() ) );
+		echo '<p id="fl-contact-delivery-description" class="description">Zapytania z obu wersji językowych trafiają na ten adres. Odpowiedź na otrzymaną wiadomość trafi do osoby, która wypełniła formularz.</p>';
+	}, 'fiberlan-contact', 'fl_contact_delivery', array( 'label_for' => 'fl_contact_recipient' ) );
+} );
+
+function fl_contact_settings_page() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	echo '<div class="wrap"><h1>Formularz kontaktowy</h1>';
+	settings_errors();
+	echo '<form action="options.php" method="post">';
+	settings_fields( 'fl_contact_settings' );
+	do_settings_sections( 'fiberlan-contact' );
+	submit_button();
+	echo '</form></div>';
+}
+
 function fl_contact_fields() {
 	return array(
 		'name' => array( 'text', 120, 'name', true ),
@@ -55,8 +98,8 @@ function fl_contact_submit( $id ) {
 	}
 
 	$v = $result['values'];
-	$body = sprintf( "Name: %s\nCompany: %s\nEmail: %s\nPhone: %s\n\n%s", $v['name'], $v['company'], $v['email'], $v['phone'], $v['message'] );
-	if ( ! wp_mail( 'info@fiberlan.pl', '[FIBERLAN] ' . $v['subject'], $body, array( 'Reply-To: ' . $v['email'] ) ) ) {
+	$body = sprintf( "Imię i nazwisko: %s\nFirma: %s\nE-mail: %s\nTelefon: %s\n\n%s", $v['name'], $v['company'], $v['email'], $v['phone'], $v['message'] );
+	if ( ! wp_mail( fl_contact_recipient(), '[FIBERLAN] ' . $v['subject'], $body, array( 'Reply-To: ' . $v['email'] ) ) ) {
 		$result['status'] = 'failure';
 		status_header( 503 );
 		return $result;
@@ -99,13 +142,14 @@ function fl_contact_render( $attrs ) {
 	$status = $success ? 'success' : $result['status'];
 	ob_start();
 	?>
-	<form class="fl-form" id="formularz" method="post">
+	<form class="fl-form" id="formularz" method="post" data-fl-sending="<?php echo esc_attr( 'en' === $lang ? 'Sending…' : 'Wysyłanie…' ); ?>">
 		<?php if ( $status ) : ?>
 			<p id="fl-form-status" tabindex="-1" class="fl-form-status <?php echo $success ? 'is-success' : 'is-error'; ?>" role="<?php echo $success ? 'status' : 'alert'; ?>"<?php if ( $success ) { printf( ' data-fiberlan-lead="%s"', esc_attr( $lang ) ); } ?>><?php echo esc_html( $a[ $status ] ); ?></p>
 		<?php endif; ?>
 		<input type="hidden" name="fl_action" value="contact">
 		<?php wp_nonce_field( 'fl_contact_' . $id, 'fl_nonce', false ); ?>
 		<div hidden><label>Website<input type="text" name="fl_website" tabindex="-1" autocomplete="off"></label></div>
+		<p class="fl-form-required"><?php echo esc_html( 'en' === $lang ? '* Required fields' : '* Pola wymagane' ); ?></p>
 		<div class="fl-form-grid">
 			<?php foreach ( fl_contact_fields() as $field => list( $type, $max, $autocomplete, $required ) ) :
 				$value = $result['values'][ $field ] ?? '';
@@ -121,9 +165,15 @@ function fl_contact_render( $attrs ) {
 				</label>
 			<?php endforeach; ?>
 		</div>
-		<label class="fl-form-privacy"><input type="checkbox" name="fl_privacy" value="1" required<?php echo isset( $result['errors']['privacy'] ) ? ' aria-invalid="true" aria-describedby="fl-form-status"' : ''; ?><?php checked( '1', fl_post_string( 'fl_privacy' ) ); ?>> <?php echo esc_html( $a['privacy'] ); ?></label>
-		<p><a href="<?php echo esc_url( $a['policyUrl'] ); ?>"><?php echo esc_html( $a['policy'] ); ?></a></p>
-		<button class="wp-element-button" type="submit"><?php echo esc_html( $a['submit'] ); ?></button>
+		<div class="fl-form-consent">
+			<label class="fl-form-privacy">
+				<input type="checkbox" name="fl_privacy" value="1" required<?php echo isset( $result['errors']['privacy'] ) ? ' aria-invalid="true" aria-describedby="fl-form-status"' : ''; ?><?php checked( '1', fl_post_string( 'fl_privacy' ) ); ?>>
+				<span><?php echo esc_html( $a['privacy'] ); ?></span>
+			</label>
+			<a href="<?php echo esc_url( $a['policyUrl'] ); ?>"><?php echo esc_html( $a['policy'] ); ?></a>
+		</div>
+		<button class="wp-element-button" type="submit"><span><?php echo esc_html( $a['submit'] ); ?></span></button>
+		<p class="screen-reader-text fl-form-progress" role="status"></p>
 	</form>
 	<?php
 	return ob_get_clean();

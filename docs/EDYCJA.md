@@ -1,5 +1,14 @@
 # Edycja witryny FIBERLAN
 
+## Formularz, fotografia okablowania i logotypy · 4.14.0
+
+Otwórz **FIBERLAN → Formularz**, aby ustawić odbiorcę zapytań PL i EN. Domyślny adres to **info@fiberlan.pl**. WordPress wysyła zapytanie przez skonfigurowany transport poczty. Gdy odpowiesz na otrzymaną wiadomość, odpowiedź trafi na adres podany przez klienta w formularzu.
+
+Po aktualizacji FIBERLAN Core i pierwszym wejściu administratora do kokpitu w sekcji **Sieci komputerowe i miedziane** pojawi się zdjęcie testera Fluke ze stanowiska roboczego. Tę fotografię możesz wymienić przez **Zastąp** w Gutenbergu lub przez import zaakceptowanego zdjęcia przypisanego do `services:lan`. Rozpoznane wcześniejsze odwołania do zdjęcia panelu z oznaczeniami są zastępowane także na froncie. W przypadku cache strony po aktualizacji wyczyść cache publiczny witryny.
+
+Taśma logotypów przewija się również po najechaniu kursorem. Użytkownik może ją wstrzymać przyciskiem. Przy systemowym ograniczeniu ruchu widzi statyczny układ logotypów.
+
+
 ## Panel edycji Gutenberga — wszystkie podstrony
 
 Otwórz **Strony → Wszystkie strony → Edytuj** i wybierz dowolną stronę FIBERLAN, np. O nas, Usługi, Sprzęt, Realizacje, Kontakt, polityki lub stronę projektu — w języku PL albo EN. Panel **FIBERLAN · Edycja strony** otwiera się automatycznie. Na dużym ekranie pojawi się po lewej, na węższym w standardowym układzie WordPressa. W panelu rozwijaj poszczególne sekcje i zmieniaj nagłówki, opisy, odnośniki, zdjęcia, ich teksty ALT oraz shortcode opinii. Kliknij **Zapisz**. Treści pozostają zapisane w natywnych blokach, nie w osobnej kopii.

@@ -89,6 +89,7 @@ function fl_media_admin() {
 		echo '</div>';
 		return;
 	}
+	printf( '<p><a class="button" href="%s">Odbiorca formularza kontaktowego</a></p>', esc_url( admin_url( 'admin.php?page=fiberlan-contact' ) ) );
 	if ( ! get_option( 'fl_stage_two_ready' ) ) {
 		echo '<h2>Konfiguracja PL/EN</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="fl_install_stage_two">';
 		wp_nonce_field( 'fl_install_stage_two' );
@@ -165,6 +166,10 @@ add_action( 'admin_post_fl_media_import', static function () {
 		$name = $asset['file'] ?? '';
 		if ( ! is_string( $name ) || ! preg_match( '/^[a-z0-9][a-z0-9-]{1,100}\.webp$/D', $name ) ) {
 			$report[] = 'Pominięto nieprawidłową nazwę.';
+			continue;
+		}
+		if ( fl_withdrawn_patch_panel( $name ) ) {
+			$report[] = 'Pominięto wycofane zdjęcie: ' . $name;
 			continue;
 		}
 		$stat = $zip->statName( $name );
@@ -244,6 +249,9 @@ function fl_media_is_placeholder( $block ) {
 function fl_media_image( $asset, $lang, $class, $representative = false ) {
 	$id = absint( $asset['id'] ?? 0 );
 	$url = wp_get_attachment_url( $id );
+	if ( $url && ( fl_withdrawn_patch_panel( $url ) || fl_withdrawn_patch_panel( (string) get_attached_file( $id ) ) ) ) {
+		return null;
+	}
 	if ( ! $url || ! wp_attachment_is_image( $id ) ) {
 		return null;
 	}
@@ -307,6 +315,11 @@ function fl_media_can_replace( $block, $context, $asset ) {
 		return false;
 	}
 	$history = get_option( 'fl_media_previous_assignments', array() );
+	$attached = (string) get_attached_file( $id );
+	if ( 'services:lan' === $context && ( fl_withdrawn_patch_panel( $attached ) ||
+		wp_basename( $attached ) === 'fluke-networks-versiv-2-client-photo.jpg' ) ) {
+		return true;
+	}
 	if ( fl_media_is_placeholder( $block ) || ( $id && in_array( $id, array_map( 'absint', (array) ( $history[ $context ] ?? array() ) ), true ) ) ) {
 		return true;
 	}
@@ -344,6 +357,7 @@ function fl_media_can_replace( $block, $context, $asset ) {
 		'equipment:fluke' => 'fluke-networks-versiv-2-client-photo.jpg',
 		'home:instalacje' => 'fluke-networks-versiv-2-client-photo.jpg',
 		'home:pomiary' => 'viavi-mpolx-client-photo.jpg',
+		'services:lan' => 'fluke-networks-versiv-2-client-photo.jpg',
 	);
 	$file = $allowed[ $context ] ?? '';
 	return $file && ( ( $id && $id === absint( $starter[ $file ] ?? 0 ) ) || $src === get_theme_file_uri( 'assets/media/' . $file ) );
