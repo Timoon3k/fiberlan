@@ -639,3 +639,36 @@ function fl_refresh_portfolio_pages() {
 	}
 }
 add_action( 'admin_init', 'fl_refresh_portfolio_pages', 35 );
+
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || get_option( 'fl_ribbon_techniques_4161' )
+		|| ! fl_page_id( 'services', 'pl' ) || version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.16.1', '<' ) ) {
+		return;
+	}
+	$complete = true;
+	foreach ( array( 'pl', 'en' ) as $lang ) {
+		$id = fl_page_id( 'services', $lang );
+		if ( $id && ! fl_save_managed_page( $id, $lang, 'services', '_fl_ribbon_techniques_4161', static function ( $post, $lang ) {
+			$blocks = parse_blocks( $post->post_content );
+			foreach ( $blocks as &$section ) {
+				if ( 'data-center' !== ( $section['attrs']['anchor'] ?? '' ) ) {
+					continue;
+				}
+				foreach ( $section['innerBlocks'] as &$shell ) {
+					if ( fl_layout_has_class( $shell, 'fl-split' ) && ! fl_layout_find_photo( $shell['innerBlocks'], 'fl-ribbon-techniques' ) ) {
+						fl_layout_insert_last( $shell, parse_blocks( fl_ribbon_techniques( $lang ) )[0] );
+						return serialize_blocks( $blocks );
+					}
+				}
+				unset( $shell );
+				break;
+			}
+			return $post->post_content;
+		} ) ) {
+			$complete = false;
+		}
+	}
+	if ( $complete ) {
+		update_option( 'fl_ribbon_techniques_4161', true, false );
+	}
+}, 75 );

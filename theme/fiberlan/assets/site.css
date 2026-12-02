@@ -2299,13 +2299,106 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
   }
 }
 
-/* Give the two techniques equal prominence within the featured service. */
-.fl-section#data-center {
-  background: linear-gradient(120deg, #e1ebf3, #f8fafc 78%);
+/* Alternate text and image according to the current Gutenberg block order. */
+.wp-block-post-content:has(> #data-center) > .fl-section.fl-alternate:not(#data-center) {
+  background-color: transparent;
 }
-#data-center .fl-split-copy {
+.wp-block-post-content:has(> #data-center) > .fl-section:nth-child(even of .fl-section:has(> .fl-shell > .fl-section-image)) {
+  --fl-service-copy-column: 2;
+  --fl-service-image-column: 1;
+}
+.wp-block-post-content:has(> #data-center) > .fl-section:nth-child(even of .fl-section:has(> .fl-shell > .fl-section-image)):not(#data-center) {
+  background-color: #eaf0f7;
+}
+@media (min-width: 48.01rem) {
+  .wp-block-post-content:has(> #data-center) > .fl-section > .fl-shell:has(> .fl-section-image) > .fl-split-copy {
+    grid-column: var(--fl-service-copy-column, 1);
+    grid-row: 1;
+  }
+  .wp-block-post-content:has(> #data-center) > .fl-section > .fl-shell > .fl-section-image {
+    grid-column: var(--fl-service-image-column, 2);
+    grid-row: 1;
+  }
+  .wp-block-post-content:has(> #data-center) .fl-repair-row:has(> .fl-repair-photo) > .fl-actions {
+    grid-column: var(--fl-service-copy-column, 1);
+    grid-row: 2;
+  }
+  .wp-block-post-content:has(> #data-center) .fl-repair-row > .fl-repair-photo {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* MPO/MTP and Ribbon share the original photograph and a technical colour palette. */
+.fl-section#data-center {
+  background: radial-gradient(ellipse at 86% 4%, #173c54, transparent 62%), #071b2b;
+  color: #e0ebf4;
+}
+#data-center > .fl-split {
+  gap: clamp(1.25rem, 3.2vw, 3rem);
+}
+#data-center h2, #data-center .fl-ribbon-technique h3 {
+  color: #f5f9fe;
+}
+#data-center .fl-split-copy h2 {
+  font-size: clamp(1.9rem, 3.35vw, 3.3rem);
+  text-wrap: pretty;
+}
+#data-center .fl-split-copy h2::before {
+  content: '';
+  display: block;
+  width: 3.4rem;
+  height: .55rem;
+  margin-block-end: 1rem;
+  background: repeating-linear-gradient(to bottom, #72bfe9 0 1px, transparent 1px 3px);
+}
+#data-center .fl-split-copy p {
+  color: #d3e2ef;
+}
+#data-center .fl-section-image {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  background: #102b40;
+  border: 1px solid #42627a;
+  border-radius: .6rem;
+  overflow: hidden;
+}
+#data-center .fl-section-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.fl-ribbon-techniques {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(.8rem, 2vw, 1.4rem);
+}
+#data-center .fl-ribbon-technique {
+  margin: 0;
+  padding: clamp(1rem, 2.3vw, 1.7rem);
+  border: 1px solid #34546b;
+  border-block-start: 2px solid #72b9e8;
+  border-radius: .35rem;
+  background: #102b40;
+}
+.fl-ribbon-technique p {
+  max-inline-size: 53ch;
+  margin-block: .45rem 0;
+  color: #d3e2ef;
+}
+.fl-service-index a[href$="#data-center"] {
+  padding: .56rem .75rem;
   border-inline-start: 3px solid #2e6591;
-  padding-inline-start: clamp(.85rem, 2vw, 1.8rem);
+  background-color: #d7e7f6;
+  color: #143e66;
+  font-weight: 700;
+}
+.fl-service-index a[href$="#data-center"]:is(:hover, :focus-visible) {
+  background-color: #bedbf4;
 }
 
 /* An About subheading shares the size of the adjacent editable headings. */

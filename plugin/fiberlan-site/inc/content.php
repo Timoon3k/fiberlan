@@ -171,6 +171,18 @@ function fl_fluke_service( $lang ) {
 	return fl_section( fl_group( 'fl-split-copy', $copy ) . fl_equipment_visual( 'fluke-networks-versiv-2-client-photo.jpg', $lang ), 'fl-split', 'fl-fluke-service' );
 }
 
+function fl_ribbon_techniques( $lang ) {
+	$connectors = fl_heading( fl_text( $lang, 'Złącza MPO/MTP', 'MPO/MTP connectors' ), 3 )
+		. fl_paragraph( fl_text( $lang,
+			'Jedno złącze obsługuje wiele włókien, co oszczędza miejsce w przełącznicach i ułatwia rozbudowę okablowania w centrach danych.',
+			'A single connector carries multiple fibres, saving panel space and making it easier to expand cabling in data centres.' ) );
+	$splicing = fl_heading( fl_text( $lang, 'Spawanie taśmowe Ribbon', 'Ribbon fusion splicing' ), 3 )
+		. fl_paragraph( fl_text( $lang,
+			'Łączymy kilka włókien w jednym cyklu. To skraca czas spawania kabli o dużej liczbie włókien.',
+			'We splice several fibres in one operation, shortening the time it takes to join high-fibre-count cables.' ) );
+	return fl_group( 'fl-ribbon-techniques', fl_group( 'fl-ribbon-technique', $connectors ) . fl_group( 'fl-ribbon-technique', $splicing ) );
+}
+
 function fl_services_content( $lang, $title ) {
 	$services = array(
 		array( 'spawanie', 'fiber-splicer-cleaver-client-photo.jpg', 'Spawanie światłowodów', 'Fibre optic splicing',
@@ -205,7 +217,8 @@ function fl_services_content( $lang, $title ) {
 		}
 		$visual = fl_photo_placeholder( $lang, 'fl-section-image', $name );
 		$copy = fl_heading( $name ) . fl_paragraph( fl_text( $lang, $desc_pl, $desc_en ) ) . fl_contact_cta( $lang );
-		$body .= fl_section( fl_group( 'fl-split-copy', $copy ) . $visual, 'fl-split', $index % 2 ? 'fl-alternate' : '', $anchor );
+		$techniques = 'data-center' === $anchor ? fl_ribbon_techniques( $lang ) : '';
+		$body .= fl_section( fl_group( 'fl-split-copy', $copy ) . $visual . $techniques, 'fl-split', $index % 2 ? 'fl-alternate' : '', $anchor );
 	}
 	return $body;
 }
