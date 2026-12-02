@@ -28,7 +28,7 @@ function fl_projects_render( $attrs ) {
 		$args['tax_query'] = array( array( 'taxonomy' => 'fl_sector', 'field' => 'slug', 'terms' => $filter ) );
 	}
 	$projects = get_posts( $args );
-	$html .= '</nav><p class="fl-catalogue-archive">' . esc_html( fl_text( $lang, 'Fotografie z archiwum FIBERLAN; lokalizacje poszczególnych ujęć nie zawsze są potwierdzone.', 'Photographs from the FIBERLAN archive; individual photo locations are not always confirmed.' ) ) . '</p><div class="fl-case-grid">';
+	$html .= '</nav><div class="fl-case-grid">';
 	foreach ( $projects as $project ) {
 		$image = get_the_post_thumbnail( $project, 'medium_large' );
 		$representative = false;

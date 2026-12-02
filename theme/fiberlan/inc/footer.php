@@ -49,7 +49,7 @@ function fiberlan_footer_pattern( $lang ) {
 		$service_id = fl_page_id( 'services', $lang );
 		if ( ! empty( $links[ $labels[2] ] ) ) {
 			foreach ( fl_service_sections( $service_id ) as $service ) {
-				if ( in_array( wp_parse_url( $service['url'], PHP_URL_FRAGMENT ), array( 'spawanie', 'instalacje', 'pomiary' ), true ) ) {
+				if ( in_array( wp_parse_url( $service['url'], PHP_URL_FRAGMENT ), array( 'spawanie', 'data-center', 'instalacje', 'pomiary' ), true ) ) {
 					$services[ html_entity_decode( $service['name'], ENT_QUOTES, 'UTF-8' ) ] = $service['url'];
 				}
 			}
@@ -114,3 +114,56 @@ function fiberlan_footer_pattern( $lang ) {
 <!-- /wp:group -->
 	<?php
 }
+
+/** Resolve old footer fragments to the actual section in the visitor's language. */
+add_filter( 'render_block_core/group', static function ( $html, $block ) {
+	if ( ! function_exists( 'fl_request_language' ) || ! in_array( 'fl-footer', preg_split( '/\s+/', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $html;
+	}
+	$lang = fl_request_language();
+	$service_anchors = array();
+	$service_paths = array( '', untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) ) );
+	$current_url = get_permalink( get_queried_object_id() );
+	$current_path = untrailingslashit( (string) wp_parse_url( $current_url, PHP_URL_PATH ) );
+	$site_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	foreach ( array( 'pl', 'en' ) as $locale ) {
+		foreach ( array( 'home', 'services' ) as $key ) {
+			$service_paths[] = untrailingslashit( (string) wp_parse_url( fl_url( $key, $locale ), PHP_URL_PATH ) );
+		}
+	}
+	foreach ( fl_service_sections( fl_page_id( 'services', $lang ) ) as $section ) {
+		$service_anchors[ wp_parse_url( $section['url'], PHP_URL_FRAGMENT ) ] = $section['url'];
+	}
+	$page_jumps = array(
+		'kontakt' => 'contact', 'contact' => 'contact', 'uslugi' => 'services', 'services' => 'services',
+		'realizacje' => 'projects', 'projects' => 'projects', 'o-nas' => 'about', 'about' => 'about',
+		'sprzet' => 'equipment', 'equipment' => 'equipment',
+	);
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag( 'a' ) ) {
+		$href = (string) $tags->get_attribute( 'href' );
+		$url = wp_parse_url( $href );
+		if ( ! $href || ! is_array( $url ) || ! empty( $url['query'] )
+			|| ( isset( $url['scheme'] ) && ! in_array( $url['scheme'], array( 'http', 'https' ), true ) )
+			|| ( isset( $url['host'] ) && strcasecmp( $url['host'], $site_host ) ) ) {
+			continue;
+		}
+
+		$fragment = rawurldecode( $url['fragment'] ?? '' );
+		$path = untrailingslashit( $url['path'] ?? '' );
+		$target = '';
+		if ( in_array( $path, $service_paths, true ) ) {
+			$target = $service_anchors[ $fragment ] ?? ( isset( $page_jumps[ $fragment ] ) ? fl_url( $page_jumps[ $fragment ], $lang ) : '' );
+		}
+		if ( $target ) {
+			$tags->set_attribute( 'href', $target );
+		}
+		$destination = $target ?: $href;
+		if ( $current_url && ! wp_parse_url( $destination, PHP_URL_FRAGMENT )
+			&& ( $target || isset( $url['host'] ) || '/' === $href[0] )
+			&& $current_path === untrailingslashit( (string) wp_parse_url( $destination, PHP_URL_PATH ) ) ) {
+			$tags->set_attribute( 'href', $destination . '#fl-page-top' );
+		}
+	}
+	return $tags->get_updated_html();
+}, 10, 2 );

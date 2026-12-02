@@ -1,5 +1,11 @@
 # FIBERLAN SC · Status projektu
 
+## Aktualizacja według www2 · 4.16.0
+
+Obie wersje językowe dostały zdjęcie Fujikury FSM‑90R w hero i tekst o 20 latach doświadczenia. Sekcja MPO/MTP i Ribbon jest druga na stronie usług. Zaktualizowano układ danych kontaktowych i cele odnośników w stopce. Frankfurt i Bordeaux mają neutralne pola na fotografie. Zdjęcia ze statków są przypisane do realizacji morskich.
+
+Paczka importu zawiera 22 fotografie z alternatywnymi opisami PL/EN. Instrukcja aktualizacji znajduje się w [Edycji witryny](docs/EDYCJA.md).
+
 ## Nawigacja mobilna i animacje · 4.10.0
 
 Menu PL/EN wysuwa się od prawej krawędzi. Podświetlone tło wskazuje bieżącą podstronę. Panel korzysta z logo, odnośników i telefonu ustawionych w WordPressie. Zamyka się przyciskiem, dotknięciem przyciemnionego tła lub klawiszem Escape. Po zamknięciu fokus wraca do przycisku Menu.

@@ -30,14 +30,19 @@ function fiberlan_webp_srcset( $filename ) {
 	return implode( ', ', $srcset );
 }
 
-function fiberlan_splicer_details() {
+function fiberlan_splicer_details( $ribbon = false ) {
 	$english = function_exists( 'fl_request_language' )
 		? 'en' === fl_request_language()
 		: 'en' === substr( get_bloginfo( 'language' ), 0, 2 );
-	$title = 'Fujikura FSM-62S';
+	$title = $ribbon ? 'Fujikura FSM-90R' : 'Fujikura FSM-62S';
 	$description = $english
 		? 'Core-alignment fusion splicer for single-mode and multimode fibres, used for precise connections during network installation and maintenance.'
 		: 'Spawarka światłowodowa z centrowaniem do rdzenia. Służy do precyzyjnego łączenia włókien jednomodowych i wielomodowych podczas budowy i serwisowania sieci.';
+	if ( $ribbon ) {
+		$description = $english
+			? 'Ribbon fusion splicer that joins several optical fibres in one operation. Used for high-density cabling in data centres.'
+			: 'Spawarka taśmowa, która łączy kilka włókien światłowodowych w jednym cyklu. Używamy jej w instalacjach o dużej gęstości włókien w centrach danych.';
+	}
 	$id = wp_unique_id( 'fl-device-tooltip-' );
 	return sprintf(
 		'<button type="button" class="fl-device-trigger" aria-label="%1$s" aria-describedby="%2$s" aria-expanded="false">'
@@ -73,6 +78,12 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 	$same_attachment = $id && isset( $original[ $filename ] ) && $id === (int) $original[ $filename ]
 		&& $src === wp_get_attachment_image_url( $id, 'full' );
 	$theme_original = $src && $src === get_theme_file_uri( 'assets/media/' . $filename );
+	$camera = 'fujikura-fsm-90r-hero.webp';
+	$ribbon = 'fl-hero-figure' === $class && (
+		( $theme_original && $filename === $camera ) ||
+		( $id && preg_match( '/^fujikura-fsm-90r-hero(?:-\d+)?\.webp$/D', $filename )
+			&& $src === wp_get_attachment_image_url( $id, 'full' ) && get_post_meta( $id, '_fl_media_hash', true ) )
+	);
 	$webp = $same_attachment || $theme_original ? fiberlan_webp_srcset( $filename ) : '';
 
 	if ( $id ) {
@@ -83,7 +94,7 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 		$image->set_attribute( 'fetchpriority', 'high' );
 	}
 	$updated = $image->get_updated_html();
-	if ( ! $webp ) {
+	if ( ! $webp && ! $ribbon ) {
 		return $updated;
 	}
 	// Only the supplied photograph matches the traced silhouette. Library replacements use the normal frame.
@@ -100,23 +111,25 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 			$updated
 		);
 	}
-	$scene = $cutout ? 'fl-splicer-scene' : '';
+	$scene = $ribbon ? 'fl-splicer-scene fl-splicer-scene--90r' : ( $cutout ? 'fl-splicer-scene' : '' );
 	if ( in_array( $class, array( 'fl-section-image', 'fl-card-image' ), true ) && 'fluke-networks-versiv-2-client-photo.jpg' === $filename ) {
 		$scene = 'fl-fluke-cutout';
 	}
-	if ( $cutout && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' ) && false === strpos( $updated, 'wp-lightbox-container' ) ) {
+	if ( ( $cutout || $ribbon ) && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' ) && false === strpos( $updated, 'wp-lightbox-container' ) ) {
 		$end = strrpos( $updated, '</figure>' );
 		if ( false !== $end ) {
-			$updated = substr_replace( $updated, fiberlan_splicer_details(), $end, 0 );
+			$updated = substr_replace( $updated, fiberlan_splicer_details( $ribbon ), $end, 0 );
 		}
 	}
 	// Serve the original camera file in the hero so the controls and display retain their detail.
-	$source = sprintf( '<picture%s%s><source type="%s" srcset="%s"%s>',
+	$mobile = $ribbon ? sprintf( '<source media="(max-width: 40rem)" type="image/webp" srcset="%s">', esc_url( get_theme_file_uri( 'assets/media/fujikura-fsm-90r-hero-720.webp' ) ) ) : '';
+	$source = sprintf( '<picture%s%s>%s<source type="%s" srcset="%s"%s>',
 		$scene ? ' class="' . esc_attr( $scene ) . '"' : '',
 		$cutout ? ' style="' . esc_attr( '--fl-table-photo:url(' . wp_json_encode( esc_url_raw( $src ), JSON_UNESCAPED_SLASHES ) . ')' ) . '"' : '',
+		$mobile,
 		$cutout ? 'image/jpeg' : 'image/webp',
-		$cutout ? esc_url( $src ) : esc_attr( $webp ),
-		$cutout ? '' : ' sizes="' . esc_attr( $sizes ) . '"'
+		$cutout || $ribbon ? esc_url( $src ) : esc_attr( $webp ),
+		$cutout || $ribbon ? '' : ' sizes="' . esc_attr( $sizes ) . '"'
 	);
 	return preg_replace_callback(
 		'~<img\s[^>]+>~i',

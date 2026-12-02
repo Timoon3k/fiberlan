@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"tagName":"article","className":"fl-project-card","layout":{"type":"default"}} -->
 <article class="wp-block-group fl-project-card">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"fl-project-image"} -->
-<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/project-datacenter.svg' ) ); ?>" alt=""/></figure>
+<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/photo-placeholder.svg' ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Centrum danych</h3>
@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"tagName":"article","className":"fl-project-card","layout":{"type":"default"}} -->
 <article class="wp-block-group fl-project-card">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"fl-project-image"} -->
-<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/project-factory.svg' ) ); ?>" alt=""/></figure>
+<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/photo-placeholder.svg' ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Fabryka szkła</h3>

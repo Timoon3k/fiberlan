@@ -1,10 +1,10 @@
 # Edycja witryny FIBERLAN
 
-## Aktualizacja zdjęć PL/EN · 4.15.0
+## Aktualizacja zdjęć PL/EN · 4.16.0
 
-Zaktualizuj motyw bazowy i wtyczkę FIBERLAN Core do 4.15.0. W menu **FIBERLAN** otwórz **Import fotografii FIBERLAN**, wybierz paczkę `FIBERLAN-4.15-zdjecia-PL-EN.zip`, zaznacz dopasowanie zdjęć PL/EN i kliknij **Importuj paczkę**. Paczka zawiera 21 plików WebP i ich przypisania. Biblioteka mediów zapisuje polskie i angielskie teksty alternatywne. Import możesz ponowić bez tworzenia kopii tych samych załączników. Jeżeli w trakcie importu strona była otwarta w Gutenbergu, zamknij edytor i kliknij **Zastosuj aktualne przypisania**.
+Zaktualizuj motyw bazowy i wtyczkę FIBERLAN Core do 4.16.0. Otwórz kokpit jako administrator, aby zastosować zmiany w obu wersjach językowych. W menu **FIBERLAN → Import fotografii FIBERLAN** wybierz paczkę `FIBERLAN-4.16-zdjecia-PL-EN.zip`, zaznacz dopasowanie zdjęć PL/EN i wybierz **Importuj paczkę**. Paczka zawiera 22 pliki WebP z przypisaniami i opisami ALT po polsku i angielsku. Ponowny import wykorzystuje istniejące załączniki. W razie pominięcia strony zamknij jej edytor, a następnie użyj opcji **Zastosuj aktualne przypisania**. Po aktualizacji wyczyść cache witryny.
 
-W Sprzęcie zdjęcie Fujikury FSM-90R i reflektometru EXFO MaxTester 720 pokazuje pełny kadr. Pozycje galerii czekające na fotografie są widoczne w edytorze. W opublikowanej galerii z przynajmniej jednym zdjęciem widoczne są wypełnione pozycje. Przypisania do nazwanych realizacji mają oznaczenie zdjęć archiwalnych, jeżeli dokładna lokalizacja ujęcia pozostaje niepotwierdzona.
+Na stronie głównej maska CSS dopasowuje tło zdjęcia Fujikury FSM‑90R do banera. W edytorze można wymienić obraz jak każdy blok **Obraz**. Styl **Pełny kadr** pokazuje pełne ujęcie robocze. Fotografie ze statków są przypisane do realizacji morskich. Pola obrazów w opisach Frankfurtu i Bordeaux można uzupełnić ręcznie w Gutenbergu, kiedy klient przekaże zatwierdzone materiały.
 
 ## Formularz, fotografia okablowania i logotypy · 4.14.0
 

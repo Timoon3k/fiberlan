@@ -136,8 +136,9 @@ function fl_seed_website() {
 					$place = fl_text( $lang, $loc_pl, $loc_en );
 					$desc = fl_text( $lang, $desc_pl, $desc_en );
 					$save['post_excerpt'] = $place;
-					$save['post_content'] = fl_diagram( $image, 'fl-case-illustration' )
-						. fl_hero( $lang, $place, $post->post_title, $desc )
+					$cover = 'marine' === $key ? fl_diagram( $image, 'fl-case-illustration' )
+						: fl_photo_placeholder( $lang, 'fl-case-illustration', fl_text( $lang, 'fotografia realizacji', 'project photograph' ) );
+					$save['post_content'] = $cover . fl_hero( $lang, $place, $post->post_title, $desc )
 						. fl_report_gallery( $lang )
 						. fl_section( fl_button( fl_text( $lang, 'Wszystkie realizacje', 'All projects' ), fl_url( 'projects', $lang ) ) );
 					foreach ( $sectors as $sector ) {

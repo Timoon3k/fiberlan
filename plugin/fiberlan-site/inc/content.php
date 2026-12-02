@@ -129,9 +129,7 @@ function fl_about_content( $lang, $title ) {
 		'We are a small team of engineers and technicians. Since 2006 we have built, tested and maintained fibre and Ethernet networks for businesses, property developers, telecoms operators and data centres.' ) );
 	$body .= fl_about_story( $lang );
 	$body .= fl_scope_cards( $lang, fl_text( $lang, 'Jak pracujemy', 'How we work' ), array(
-		array( 'Dwie dekady w terenie', 'Two decades in the field',
-			'Zrealizowaliśmy setki projektów, od sieci biurowych po magistrale światłowodowe, serwerownie i centra danych klientów hiperskalowych.',
-			'Our hundreds of projects range from office networks and fibre backbones to server rooms and data centres for hyperscale clients.' ),
+		fl_field_experience_copy(),
 		array( 'Bezpośredni kontakt z założycielami', 'Direct access to the founders',
 			'Za każdy projekt odpowiadają Andrzej i Norbert, założyciele FIBERLAN. Od pierwszych ustaleń po odbiór masz kontakt z osobami, które sprawują nadzór techniczny nad pracami.',
 			'Andrzej and Norbert, the founders of FIBERLAN, take responsibility for every project. From the first discussion to handover, you speak directly to the people supervising the work.' ),
@@ -178,6 +176,9 @@ function fl_services_content( $lang, $title ) {
 		array( 'spawanie', 'fiber-splicer-cleaver-client-photo.jpg', 'Spawanie światłowodów', 'Fibre optic splicing',
 			'Spawamy włókna jednomodowe i wielomodowe w przyłączach FTTx, magistralach operatorskich, serwerowniach i centrach danych. Układamy włókna w przełącznicach i mufach, zabezpieczamy spawy i sprawdzamy tłumienie połączeń zgodnie z wymaganiami operatora.',
 			'We splice single-mode and multimode fibres for FTTx connections, carrier backbones, server rooms and data centres. We route fibres in panels and closures, protect each splice and check losses against the operator’s requirements.' ),
+		array( 'data-center', 'viavi-mpolx-client-photo.jpg', 'MPO/MTP i spawy taśmowe Ribbon', 'MPO/MTP systems and ribbon splicing',
+			'W centrach danych z dużą liczbą włókien wykonujemy spawy taśmowe Ribbon oraz połączenia MPO/MTP. Taki układ ułatwia rozbudowę i utrzymanie porządku w okablowaniu. Łącza wielowłóknowe sprawdzamy miernikami VIAVI.',
+			'In high-density data centres we use ribbon splicing and MPO/MTP connections to keep cabling organised and leave room for expansion. We test multi-fibre links with VIAVI instruments.' ),
 		array( 'instalacje', 'service-lan', 'Instalacje światłowodowe i szafy RACK', 'Fibre installations and equipment racks',
 			'W biurach, halach i budynkach deweloperskich budujemy trasy kablowe i uruchamiamy punkty dystrybucyjne. Montujemy i krosujemy szafy RACK oraz porządkujemy okablowanie optyczne i miedziane.',
 			'We build cable routes and commission distribution points in offices, industrial halls and new developments. We install and patch racks and organise both fibre and copper cabling.' ),
@@ -187,9 +188,6 @@ function fl_services_content( $lang, $title ) {
 		array( 'lan', 'fluke-networks-versiv-2-client-photo.jpg', 'Sieci komputerowe i okablowanie miedziane', 'Copper cabling and computer networks',
 			'Układamy okablowanie strukturalne, opisujemy gniazda i porty oraz badamy tory miedziane analizatorami Fluke Networks. Zakres certyfikacji dobieramy do kategorii instalacji i wymagań odbioru.',
 			'We install structured cabling, label outlets and ports, and test copper links with Fluke Networks analysers. We select certification tests to match the cabling category and acceptance requirements.' ),
-		array( 'data-center', 'viavi-mpolx-client-photo.jpg', 'MPO/MTP i spawy taśmowe Ribbon', 'MPO/MTP systems and ribbon splicing',
-			'W centrach danych z dużą liczbą włókien wykonujemy spawy taśmowe Ribbon oraz połączenia MPO/MTP. Taki układ ułatwia rozbudowę i utrzymanie porządku w okablowaniu. Łącza wielowłóknowe sprawdzamy miernikami VIAVI.',
-			'In high-density data centres we use ribbon splicing and MPO/MTP connections to keep cabling organised and leave room for expansion. We test multi-fibre links with VIAVI instruments.' ),
 		array( 'serwis', '', 'Serwis światłowodowy 24/7', '24/7 fibre fault repair',
 			'Pełnimy całodobowe dyżury serwisowe w całej Polsce. Po zgłoszeniu awarii lokalizujemy przerwę w kablu za pomocą OTDR i przywracamy ciągłość transmisji.',
 			'Our fibre repair team is on call across Poland around the clock. When a fault is reported, we locate the cable break with an OTDR and restore transmission.' ),
@@ -465,7 +463,7 @@ function fl_home_content( $lang, $existing = '' ) {
 		$replace += array(
 			'Profesjonalne usługi telekomunikacyjne' => 'Professional telecommunications services',
 			'Łączymy, instalujemy i mierzymy sieci światłowodowe dla firm, przemysłu i centrów danych. Pracujemy w Polsce i za granicą.' => 'We splice, install and test fibre optic networks for businesses, industrial facilities and data centres in Poland and abroad.',
-			'Spawarka światłowodowa Fujikura FSM-62S z otwartą osłoną i włączonym ekranem.' => 'Fujikura FSM-62S fusion splicer with its cover open and display lit.',
+			'Spawarka taśmowa Fujikura FSM-90R z obcinarką CT50 i stripperem RS03.' => 'Fujikura FSM-90R ribbon fusion splicer with a CT50 cleaver and RS03 ribbon stripper.',
 			'20 lat doświadczenia' => '20 years of experience',
 			'Działamy od 2006 roku' => 'Operating since 2006',
 			'Polska i świat' => 'Poland and abroad',

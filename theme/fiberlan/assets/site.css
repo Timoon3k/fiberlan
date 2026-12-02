@@ -2270,3 +2270,65 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
     font-size: clamp(1.85rem, 10.9cqi, 3.5rem);
   }
 }
+
+/* Original Fujikura photograph over the existing workbench and cable backdrop. */
+@supports (mask-image: url('diagrams/splicer-90r-mask.svg')) {
+  .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-scene--90r {
+    aspect-ratio: 1.65;
+  }
+  .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-scene--90r::before {
+    inset: auto -3% 6% 1%;
+    width: auto;
+    height: 23%;
+    aspect-ratio: auto;
+    translate: none;
+    mask: none;
+    filter: blur(clamp(3px, .7vw, 10px));
+    mix-blend-mode: normal;
+    background:
+      radial-gradient(ellipse 32% 27% at 33% 48%, #07131dbe, transparent),
+      radial-gradient(ellipse 29% 24% at 76% 57%, #07131dbe, transparent);
+  }
+  .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-scene--90r img {
+    width: 106%;
+    translate: -50% -53%;
+    mask-image: url('diagrams/splicer-90r-mask.svg');
+  }
+  .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-scene--90r::after {
+    left: 60%;
+  }
+}
+
+/* Give the two techniques equal prominence within the featured service. */
+.fl-section#data-center {
+  background: linear-gradient(120deg, #e1ebf3, #f8fafc 78%);
+}
+#data-center .fl-split-copy {
+  border-inline-start: 3px solid #2e6591;
+  padding-inline-start: clamp(.85rem, 2vw, 1.8rem);
+}
+
+/* An About subheading shares the size of the adjacent editable headings. */
+.wp-block-post-content:has(.fl-about-story) .fl-ribbon-copy:has(> .fl-open-info) > h2 {
+  font-size: var(--wp--preset--font-size--subheading);
+}
+
+/* The address can wrap at word boundaries. Keep each phone and email on one line. */
+.fl-contact-sidebar {
+  min-width: 0;
+  inline-size: 100%;
+}
+.fl-contact-sidebar .fl-contact-items {
+  display: grid;
+  justify-items: start;
+  align-items: start;
+  inline-size: 100%;
+}
+.fl-contact-sidebar .fl-contact-items > p {
+  max-inline-size: 100%;
+  margin: 0;
+  word-break: normal;
+}
+.fl-contact-sidebar .fl-contact-items :is(.fl-phone,.fl-email) > a {
+  white-space: nowrap;
+}

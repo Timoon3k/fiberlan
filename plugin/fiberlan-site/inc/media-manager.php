@@ -21,7 +21,7 @@ function fl_media_slots() {
 	return array(
 		'about:team', 'services:spawanie', 'services:instalacje', 'services:pomiary',
 		'services:lan', 'services:data-center', 'services:serwis',
-		'home:spawanie', 'home:instalacje', 'home:pomiary', 'home:lan', 'equipment:hero',
+		'home:hero', 'home:spawanie', 'home:instalacje', 'home:pomiary', 'home:lan', 'equipment:hero',
 		'services:hero', 'equipment:fujikura', 'equipment:fluke', 'equipment:viavi', 'equipment:exfo', 'equipment:intro', 'projects:hero',
 		'projects:gallery:0', 'projects:gallery:1', 'projects:gallery:2',
 		'projects:gallery:3', 'projects:gallery:4', 'projects:gallery:5',
@@ -43,8 +43,6 @@ function fl_media_slots() {
 		'projects:gallery:21',
 		'projects:gallery:22',
 		'projects:gallery:23',
-		'home:project:frankfurt', 'report:frankfurt:cover', 'report:frankfurt:gallery:0', 'report:frankfurt:gallery:1', 'report:frankfurt:gallery:2',
-		'home:project:bordeaux', 'report:bordeaux:cover', 'report:bordeaux:gallery:0', 'report:bordeaux:gallery:1', 'report:bordeaux:gallery:2',
 		'home:project:marine', 'report:marine:cover', 'report:marine:gallery:0', 'report:marine:gallery:1', 'report:marine:gallery:2',
 	);
 }
@@ -250,7 +248,7 @@ function fl_media_is_placeholder( $block ) {
 }
 
 /** Standard Gutenberg image markup, including page-language alt and attachment ID. */
-function fl_media_image( $asset, $lang, $class, $representative = false ) {
+function fl_media_image( $asset, $lang, $class, $anchor = '' ) {
 	$id = absint( $asset['id'] ?? 0 );
 	$url = wp_get_attachment_url( $id );
 	if ( $url && ( fl_withdrawn_patch_panel( $url ) || fl_withdrawn_patch_panel( (string) get_attached_file( $id ) ) ) ) {
@@ -260,21 +258,21 @@ function fl_media_image( $asset, $lang, $class, $representative = false ) {
 		return null;
 	}
 	$alt = get_post_meta( $id, '_fl_alt_' . $lang, true );
-	$classes = array_diff( preg_split( '/\s+/', trim( $class ) ), array( '', 'fl-photo-placeholder', 'fl-client-cutout' ) );
+	$classes = array_diff( preg_split( '/\s+/', trim( $class ) ), array( '', 'fl-photo-placeholder', 'fl-client-cutout', 'fl-representative-photo' ) );
 	if ( ! empty( $asset['transparent'] ) ) {
 		$classes[] = 'fl-client-cutout';
 	}
 	if ( ! empty( $asset['full_frame'] ) && ! preg_grep( '/^is-style-/', $classes ) ) {
 		$classes[] = 'is-style-fiberlan-full';
 	}
-	if ( $representative ) {
-		$classes[] = 'fl-representative-photo';
-	}
 	$class = implode( ' ', array_unique( $classes ) );
 	$attrs = array( 'id' => $id, 'sizeSlug' => 'full', 'linkDestination' => 'none', 'className' => $class );
+	if ( $anchor ) {
+		$attrs['anchor'] = $anchor;
+	}
 	$markup = '<!-- wp:image ' . serialize_block_attributes( $attrs ) . ' -->'
-		. '<figure class="wp-block-image size-full ' . esc_attr( $class ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/>'
-		. ( $representative ? '<figcaption class="wp-element-caption">' . esc_html( fl_text( $lang, 'Archiwum FIBERLAN — lokalizacja ujęcia niepotwierdzona', 'FIBERLAN archive — photo location unconfirmed' ) ) . '</figcaption>' : '' )
+		. '<figure' . ( $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . ' class="wp-block-image size-full ' . esc_attr( $class ) . '">'
+		. '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/>'
 		. '</figure><!-- /wp:image -->';
 	return parse_blocks( $markup )[0];
 }
@@ -287,6 +285,20 @@ function fl_media_first_heading( $block ) {
 		$text = fl_media_first_heading( $child );
 		if ( '' !== $text ) {
 			return $text;
+		}
+	}
+	return '';
+}
+
+function fl_media_home_project( $block ) {
+	$heading = fl_media_first_heading( $block );
+	foreach ( array(
+		'frankfurt' => '/centrum danych|data centre/iu',
+		'bordeaux'  => '/fabryka szkła|glass factory/iu',
+		'marine'    => '/statki|cruise ships|shipyards/iu',
+	) as $key => $pattern ) {
+		if ( preg_match( $pattern, $heading ) ) {
+			return $key;
 		}
 	}
 	return '';
@@ -319,7 +331,8 @@ function fl_media_can_replace( $block, $context, $asset ) {
 		return false;
 	}
 	if ( $id && $id === absint( $asset['id'] ?? 0 ) ) {
-		return ! empty( $asset['full_frame'] ) && false === strpos( $block['attrs']['className'] ?? '', 'is-style-' );
+		return fl_media_class( $block, 'fl-representative-photo' ) ||
+			( ! empty( $asset['full_frame'] ) && false === strpos( $block['attrs']['className'] ?? '', 'is-style-' ) );
 	}
 	$history = get_option( 'fl_media_previous_assignments', array() );
 	$attached = (string) get_attached_file( $id );
@@ -361,6 +374,7 @@ function fl_media_can_replace( $block, $context, $asset ) {
 	}
 	$starter = get_option( 'fiberlan_starter_media', array() );
 	$allowed = array(
+		'home:hero' => 'fujikura-fsm-90r-hero.webp',
 		'equipment:fujikura' => 'fiber-splicer-cleaver-client-photo.jpg',
 		'equipment:fluke' => 'fluke-networks-versiv-2-client-photo.jpg',
 		'equipment:viavi' => 'viavi-mpolx-client-photo.jpg',
@@ -516,15 +530,11 @@ function fl_media_walk( &$block, $page, $lang, $slots, &$counts, $context = '' )
 	if ( 'services' === $page && fl_media_class( $block, 'fl-services-hero' ) ) {
 		$context = 'services:hero';
 	}
+	if ( 'home' === $page && fl_media_class( $block, 'fl-hero-figure' ) ) {
+		$context = 'home:hero';
+	}
 	if ( 'home' === $page && fl_media_class( $block, 'fl-project-card' ) ) {
-		$heading = fl_media_first_heading( $block );
-		$context = '';
-		foreach ( array( 'frankfurt' => '/centrum danych|data centre/iu', 'bordeaux' => '/fabryka szkła|glass factory/iu', 'marine' => '/statki|cruise ships|shipyards/iu' ) as $key => $pattern ) {
-			if ( preg_match( $pattern, $heading ) ) {
-				$context = 'home:project:' . $key;
-				break;
-			}
-		}
+		$context = 'home:project:' . fl_media_home_project( $block );
 	}
 	if ( 'equipment' === $page && fl_media_class( $block, 'fl-equipment-item' ) ) {
 		$heading = fl_media_first_heading( $block );
@@ -562,7 +572,7 @@ function fl_media_walk( &$block, $page, $lang, $slots, &$counts, $context = '' )
 		return;
 	}
 	if ( isset( $slots[ $context ] ) && fl_media_can_replace( $block, $context, $slots[ $context ] ) ) {
-		$replacement = fl_media_image( $slots[ $context ], $lang, $block['attrs']['className'] ?? '', 0 === strpos( $page, 'report:' ) || 0 === strpos( $context, 'home:project:' ) );
+		$replacement = fl_media_image( $slots[ $context ], $lang, $block['attrs']['className'] ?? '', $block['attrs']['anchor'] ?? '' );
 		if ( $replacement ) {
 			$block = $replacement;
 			$counts['placed']++;
@@ -622,7 +632,7 @@ function fl_media_apply_all( $slots ) {
 		return array( 'Najpierw zaimportuj paczkę fotografii.' );
 	}
 	foreach ( array( 'pl', 'en' ) as $lang ) {
-		foreach ( array( 'home', 'about', 'services', 'equipment', 'projects', 'report:frankfurt', 'report:bordeaux', 'report:marine' ) as $key ) {
+		foreach ( array( 'home', 'about', 'services', 'equipment', 'projects', 'report:marine' ) as $key ) {
 			$id = fl_page_id( 0 === strpos( $key, 'report:' ) ? substr( $key, 7 ) : $key, $lang );
 			$post = $id ? get_post( $id ) : null;
 			if ( ! $post || ! current_user_can( 'edit_post', $id ) ) {
