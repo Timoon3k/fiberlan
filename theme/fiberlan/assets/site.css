@@ -2300,30 +2300,30 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
 }
 
 /* Alternate text and image according to the current Gutenberg block order. */
-.wp-block-post-content:has(> #data-center) > .fl-section.fl-alternate:not(#data-center) {
+.fl-service-section.fl-alternate:not(#data-center) {
   background-color: transparent;
 }
-.wp-block-post-content:has(> #data-center) > .fl-section:nth-child(even of .fl-section:has(> .fl-shell > .fl-section-image)) {
+.fl-service-section-reversed {
   --fl-service-copy-column: 2;
   --fl-service-image-column: 1;
 }
-.wp-block-post-content:has(> #data-center) > .fl-section:nth-child(even of .fl-section:has(> .fl-shell > .fl-section-image)):not(#data-center) {
+.fl-service-section.fl-service-section-reversed:not(#data-center) {
   background-color: #eaf0f7;
 }
 @media (min-width: 48.01rem) {
-  .wp-block-post-content:has(> #data-center) > .fl-section > .fl-shell:has(> .fl-section-image) > .fl-split-copy {
+  .fl-service-section :is(.fl-split, .fl-repair-row):has(> .fl-section-image) > .fl-split-copy {
     grid-column: var(--fl-service-copy-column, 1);
     grid-row: 1;
   }
-  .wp-block-post-content:has(> #data-center) > .fl-section > .fl-shell > .fl-section-image {
+  .fl-service-section :is(.fl-split, .fl-repair-row) > .fl-section-image {
     grid-column: var(--fl-service-image-column, 2);
     grid-row: 1;
   }
-  .wp-block-post-content:has(> #data-center) .fl-repair-row:has(> .fl-repair-photo) > .fl-actions {
+  .fl-service-section .fl-repair-row:has(> .fl-repair-photo) > .fl-actions {
     grid-column: var(--fl-service-copy-column, 1);
     grid-row: 2;
   }
-  .wp-block-post-content:has(> #data-center) .fl-repair-row > .fl-repair-photo {
+  .fl-service-section .fl-repair-row > .fl-section-image.fl-repair-photo {
     grid-row: 1 / span 2;
   }
 }
@@ -2342,14 +2342,6 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
 #data-center .fl-split-copy h2 {
   font-size: clamp(1.9rem, 3.35vw, 3.3rem);
   text-wrap: pretty;
-}
-#data-center .fl-split-copy h2::before {
-  content: '';
-  display: block;
-  width: 3.4rem;
-  height: .55rem;
-  margin-block-end: 1rem;
-  background: repeating-linear-gradient(to bottom, #72bfe9 0 1px, transparent 1px 3px);
 }
 #data-center .fl-split-copy p {
   color: #d3e2ef;

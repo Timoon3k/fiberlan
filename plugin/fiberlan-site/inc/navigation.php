@@ -49,24 +49,59 @@ function fl_breadcrumbs_render( $attrs = array() ) {
 	return $html . '</ol></nav></div>';
 }
 
+function fl_service_headings( $blocks ) {
+	foreach ( $blocks as $section ) {
+		$anchor = $section['attrs']['anchor'] ?? '';
+		// The first heading is the editable title of the service section.
+		if ( $anchor && 'core/group' === $section['blockName'] && fl_layout_has_class( $section, 'fl-section' )
+			&& preg_match( '~<h2\b[^>]*>(.*?)</h2>~is', serialize_block( $section ), $matches ) ) {
+			yield $anchor => wp_strip_all_tags( $matches[1] );
+			continue;
+		}
+		yield from fl_service_headings( $section['innerBlocks'] );
+	}
+}
+
 function fl_service_sections( $id ) {
-	if ( 'services' !== get_post_meta( $id, '_fl_page_key', true ) ) {
+	if ( 'services' !== get_post_meta( $id, '_fl_page_key', true ) && ! in_array( (int) $id, array_filter( array( fl_page_id( 'services', 'pl' ), fl_page_id( 'services', 'en' ) ) ), true ) ) {
 		return array();
 	}
 	$items = array();
-	foreach ( parse_blocks( get_post_field( 'post_content', $id ) ) as $section ) {
-		$anchor = $section['attrs']['anchor'] ?? '';
-		if ( ! $anchor || 'core/group' !== $section['blockName'] ) {
-			continue;
-		}
-		// The first heading is the editable title of the service section.
-		$markup = serialize_block( $section );
-		if ( preg_match( '~<h2\b[^>]*>(.*?)</h2>~is', $markup, $matches ) ) {
-			$items[] = array( 'name' => wp_strip_all_tags( $matches[1] ), 'url' => get_permalink( $id ) . '#' . rawurlencode( $anchor ) );
-		}
+	$page = get_permalink( $id );
+	foreach ( fl_service_headings( parse_blocks( get_post_field( 'post_content', $id ) ) ) as $anchor => $name ) {
+		$items[] = array( 'name' => $name, 'url' => $page . '#' . rawurlencode( $anchor ) );
 	}
 	return $items;
 }
+
+// Set the side from the saved block order, including sections inside Gutenberg groups.
+add_filter( 'render_block_core/group', static function ( $html, $block, $instance = null ) {
+	$anchor = $block['attrs']['anchor'] ?? '';
+	if ( ! $anchor || ! fl_layout_has_class( $block, 'fl-section' ) ) {
+		return $html;
+	}
+	$id = $instance->context['postId'] ?? get_queried_object_id();
+	static $positions = array();
+	if ( ! isset( $positions[ $id ] ) ) {
+		$positions[ $id ] = array();
+		foreach ( fl_service_sections( $id ) as $index => $section ) {
+			$positions[ $id ][ wp_parse_url( $section['url'], PHP_URL_FRAGMENT ) ] = $index;
+		}
+	}
+	$index = $positions[ $id ][ rawurlencode( $anchor ) ] ?? null;
+	if ( null === $index ) {
+		return $html;
+	}
+	$tag = new WP_HTML_Tag_Processor( $html );
+	if ( ! $tag->next_tag() || ! $tag->has_class( 'fl-section' ) ) {
+		return $html;
+	}
+	$tag->add_class( 'fl-service-section' );
+	if ( $index % 2 ) {
+		$tag->add_class( 'fl-service-section-reversed' );
+	}
+	return $tag->get_updated_html();
+}, 10, 3 );
 
 function fl_service_links_render( $attrs = array() ) {
 	if ( ! is_page() ) {
