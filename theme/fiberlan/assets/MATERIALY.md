@@ -26,6 +26,8 @@ W katalogu sprzętu maska `diagrams/fluke-versiv-mask.svg` pokazuje na przezrocz
 
 Na stronie głównej pliki Fujikury FSM‑90R zachowują dotychczasowe kadry. Blat i cienie styku renderuje CSS.
 
+Flagi w przełączniku języka to warianty PNG flag państwowych z Wikimedia Commons. [Polska](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) · [Wielka Brytania](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom.svg)
+
 ## Wariant fotograficzny 4.6
 
 Na stronie głównej przeglądarka wyświetla oryginalny JPEG Fujikury FSM-62S w proporcjach 4:3. Maska `diagrams/splicer-photo-mask.svg` odsłania spawarkę, obcinarkę, niebieski uchwyt i butelkę w ich oryginalnym położeniu. Osobna warstwa pobiera światłocień blatu z tego samego pliku JPEG. Obie warstwy skalują się wspólnie. Styl bloku **Pełny kadr** pokazuje całe zdjęcie z oryginalnym tłem.

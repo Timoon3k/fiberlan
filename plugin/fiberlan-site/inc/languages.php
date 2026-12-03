@@ -81,9 +81,15 @@ function fl_languages_render( $attrs ) {
 	$other = 'pl' === $lang ? 'en' : 'pl';
 	$copy = fl_block_values( 'languages', $attrs, $lang );
 	$html = '<nav class="fl-languages" data-lang="' . $lang . '" aria-label="' . esc_attr( $copy['label'] ) . '">';
-	foreach ( array( 'pl', 'en' ) as $code ) {
+	foreach ( array( 'pl' => 'Polski', 'en' => 'English' ) as $code => $name ) {
 		$url = $urls[ $code ];
-		$html .= sprintf( '<a data-language="%1$s" lang="%1$s" hreflang="%1$s" href="%2$s" %3$s>%4$s</a>', esc_attr( $code ), esc_url( $url ), $lang === $code ? 'aria-current="true"' : '', esc_html( $copy[ $code . 'Text' ] ) );
+		$label = trim( $copy[ $code . 'Text' ] );
+		$label = '' === $label || 0 === strcasecmp( $label, $code ) ? $name : $label;
+		$flag = plugins_url( 'assets/flags/' . $code . '.png', FL_SITE_DIR . '/fiberlan-site.php' );
+		$html .= sprintf(
+			'<a data-language="%1$s" lang="%1$s" hreflang="%1$s" href="%2$s" aria-label="%3$s" title="%3$s"%4$s><img class="fl-language-flag" src="%5$s" width="28" height="%6$d" alt=""></a>',
+			esc_attr( $code ), esc_url( $url ), esc_attr( $label ), $lang === $code ? ' aria-current="true"' : '', esc_url( $flag ), 'pl' === $code ? 18 : 14
+		);
 	}
 	return $html . '<a class="fl-language-hint" hidden data-language="' . $other . '" href="' . esc_url( $urls[ $other ] ) . '" hreflang="' . $other . '">' . esc_html( $copy['suggestion'] ) . '</a></nav>';
 }

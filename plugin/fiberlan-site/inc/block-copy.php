@@ -17,8 +17,8 @@ function fl_block_defaults( $name, $lang ) {
 			return array(
 				'label'      => fl_text( $lang, 'Język', 'Language' ),
 				'suggestion' => fl_text( $lang, 'Wersja angielska', 'Switch to Polish' ),
-				'plText'     => 'PL',
-				'enText'     => 'EN',
+				'plText'     => 'Polski',
+				'enText'     => 'English',
 			);
 		case 'breadcrumbs':
 			return array( 'label' => fl_text( $lang, 'Ścieżka nawigacji', 'Breadcrumbs' ), 'home' => $home );
