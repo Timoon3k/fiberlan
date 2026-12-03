@@ -3,7 +3,7 @@
  * Plugin Name: FIBERLAN Core
  * Text Domain: fiberlan-core
  * Description: Powiązania językowe, katalog realizacji i zapytania ofertowe FIBERLAN.
- * Version: 4.16.2
+ * Version: 4.16.3
  * Author: Tomasz Majewski
  * Author URI: https://majewskitomasz.pl
  * Requires at least: 6.6
@@ -11,7 +11,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 define( 'FL_SITE_DIR', __DIR__ );
-define( 'FL_SITE_VERSION', '4.16.2' );
+define( 'FL_SITE_VERSION', '4.16.3' );
 require_once __DIR__ . '/inc/languages.php';
 require_once __DIR__ . '/inc/projects.php';
 require_once __DIR__ . '/inc/contact.php';
@@ -22,6 +22,7 @@ require_once __DIR__ . '/inc/client-copy.php';
 require_once __DIR__ . '/inc/media-manager.php';
 require_once __DIR__ . '/inc/media-withdrawal.php';
 require_once __DIR__ . '/inc/client-416.php';
+require_once __DIR__ . '/inc/client-4163.php';
 require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/schema.php';

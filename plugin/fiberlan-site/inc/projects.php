@@ -8,6 +8,10 @@ add_action( 'init', static function () {
 	}
 } );
 
+function fl_project_is_text_only( $key ) {
+	return in_array( $key, array( 'frankfurt', 'bordeaux' ), true );
+}
+
 function fl_projects_render( $attrs ) {
 	$parent = get_queried_object_id();
 	$lang = fl_page_lang( $parent );
@@ -30,13 +34,17 @@ function fl_projects_render( $attrs ) {
 	$projects = get_posts( $args );
 	$html .= '</nav><div class="fl-case-grid">';
 	foreach ( $projects as $project ) {
-		$image = get_the_post_thumbnail( $project, 'medium_large' );
-		$representative = false;
-		if ( ! $image ) {
-			$fallback = '';
-			$image = fl_project_image( parse_blocks( $project->post_content ), $fallback, $representative ) ?: $fallback;
+		$key = get_post_meta( $project->ID, '_fl_page_key', true );
+		$text_only = fl_project_is_text_only( $key );
+		$image = '';
+		if ( ! $text_only ) {
+			$image = 'marine' === $key ? '' : get_the_post_thumbnail( $project, 'medium_large' );
+			if ( ! $image ) {
+				$fallback = '';
+				$image = fl_project_image( parse_blocks( $project->post_content ), $fallback ) ?: $fallback;
+			}
 		}
-		$html .= '<article><a href="' . esc_url( get_permalink( $project ) ) . '">' . $image
+		$html .= '<article' . ( $text_only ? ' class="fl-case-text"' : '' ) . '><a href="' . esc_url( get_permalink( $project ) ) . '">' . $image
 			. '<h3>' . esc_html( get_the_title( $project ) ) . '</h3></a><p>' . esc_html( $project->post_excerpt ) . '</p></article>';
 	}
 	if ( ! $projects ) {

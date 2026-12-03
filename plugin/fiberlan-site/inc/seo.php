@@ -99,6 +99,9 @@ add_filter( 'pre_get_document_title', static function ( $title ) {
 } );
 
 function fl_seo_image( $id ) {
+	if ( fl_project_is_text_only( get_post_meta( $id, '_fl_page_key', true ) ) ) {
+		return false;
+	}
 	$image = get_post_thumbnail_id( $id );
 	if ( ! $image && in_array( (int) $id, array( fl_page_id( 'home', 'pl' ), fl_page_id( 'home', 'en' ) ), true ) ) {
 		$camera = 'fujikura-fsm-90r-hero';

@@ -17,6 +17,15 @@ Krój uzupełniający Manrope pochodzi z dystrybucji motywu WordPress Twenty Twe
 
 W katalogu sprzętu maska `diagrams/fluke-versiv-mask.svg` pokazuje na przezroczystym tle oba urządzenia Versiv 2. Opis karty Fluke Networks DSX-5000 wskazuje, że fotografia przedstawia platformę Versiv 2 z widocznym ekranem FiberInspector Pro. Styl **Pełny kadr** pokazuje oryginalną fotografię wraz z tłem.
 
+## Fotografie klienta · 4.16.3
+
+| Wariant WebP | Plik z archiwum klienta |
+| --- | --- |
+| `spawarka-na-dziobie.webp` | `22/WhatsApp Image 2026-11-24 at 12.17.29 (1).jpeg` |
+| `technik-spawanie-swiatlowodow.webp` | `0/WhatsApp Image 2026-11-24 at 10.09.57 (22).jpeg` |
+
+Na stronie głównej pliki Fujikury FSM‑90R zachowują dotychczasowe kadry. Blat i cienie styku renderuje CSS.
+
 ## Wariant fotograficzny 4.6
 
 Na stronie głównej przeglądarka wyświetla oryginalny JPEG Fujikury FSM-62S w proporcjach 4:3. Maska `diagrams/splicer-photo-mask.svg` odsłania spawarkę, obcinarkę, niebieski uchwyt i butelkę w ich oryginalnym położeniu. Osobna warstwa pobiera światłocień blatu z tego samego pliku JPEG. Obie warstwy skalują się wspólnie. Styl bloku **Pełny kadr** pokazuje całe zdjęcie z oryginalnym tłem.

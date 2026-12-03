@@ -293,7 +293,7 @@ function fl_media_first_heading( $block ) {
 function fl_media_home_project( $block ) {
 	$heading = fl_media_first_heading( $block );
 	foreach ( array(
-		'frankfurt' => '/centrum danych|data centre/iu',
+		'frankfurt' => '/centrum danych|data cent(?:re|er)/iu',
 		'bordeaux'  => '/fabryka szkła|glass factory/iu',
 		'marine'    => '/statki|cruise ships|shipyards/iu',
 	) as $key => $pattern ) {

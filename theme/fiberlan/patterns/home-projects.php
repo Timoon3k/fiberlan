@@ -29,11 +29,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"fl-project-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group fl-project-grid">
-<!-- wp:group {"tagName":"article","className":"fl-project-card","layout":{"type":"default"}} -->
-<article class="wp-block-group fl-project-card">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"fl-project-image"} -->
-<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/photo-placeholder.svg' ) ); ?>" alt=""/></figure>
-<!-- /wp:image -->
+<!-- wp:group {"tagName":"article","className":"fl-project-card fl-project-card-text","layout":{"type":"default"}} -->
+<article class="wp-block-group fl-project-card fl-project-card-text">
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Centrum danych</h3>
 <!-- /wp:heading -->
@@ -42,11 +39,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </article>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"article","className":"fl-project-card","layout":{"type":"default"}} -->
-<article class="wp-block-group fl-project-card">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"fl-project-image"} -->
-<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/photo-placeholder.svg' ) ); ?>" alt=""/></figure>
-<!-- /wp:image -->
+<!-- wp:group {"tagName":"article","className":"fl-project-card fl-project-card-text","layout":{"type":"default"}} -->
+<article class="wp-block-group fl-project-card fl-project-card-text">
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Fabryka szkła</h3>
 <!-- /wp:heading -->
@@ -57,9 +51,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"tagName":"article","className":"fl-project-card","layout":{"type":"default"}} -->
 <article class="wp-block-group fl-project-card">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"fl-project-image"} -->
-<figure class="wp-block-image size-full fl-project-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/diagrams/project-ship.svg' ) ); ?>" alt=""/></figure>
-<!-- /wp:image -->
+<?php echo fiberlan_image_block( 'spawarka-na-dziobie.webp', 'Spawarka światłowodowa FIBERLAN na pokładzie na tle dziobu statku.', 'fl-project-image' ); ?>
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Statki wycieczkowe</h3>
 <!-- /wp:heading -->

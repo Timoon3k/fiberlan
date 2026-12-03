@@ -183,6 +183,18 @@ function fl_ribbon_techniques( $lang ) {
 	return fl_group( 'fl-ribbon-techniques', fl_group( 'fl-ribbon-technique', $connectors ) . fl_group( 'fl-ribbon-technique', $splicing ) );
 }
 
+function fl_marine_photo( $lang, $class ) {
+	return fiberlan_image_block( 'spawarka-na-dziobie.webp',
+		fl_text( $lang, 'Spawarka światłowodowa FIBERLAN na pokładzie na tle dziobu statku.',
+			'FIBERLAN fibre fusion splicer on deck with the ship’s bow in the background.' ), $class );
+}
+
+function fl_repair_photo( $lang, $class ) {
+	return fiberlan_image_block( 'technik-spawanie-swiatlowodow.webp',
+		fl_text( $lang, 'Technik FIBERLAN pracuje przy spawarce światłowodowej na pomoście.',
+			'A FIBERLAN technician working with a fibre fusion splicer on a deck.' ), $class );
+}
+
 function fl_services_content( $lang, $title ) {
 	$services = array(
 		array( 'spawanie', 'fiber-splicer-cleaver-client-photo.jpg', 'Spawanie światłowodów', 'Fibre optic splicing',
@@ -211,7 +223,8 @@ function fl_services_content( $lang, $title ) {
 		$name = fl_text( $lang, $pl, $en );
 		if ( '' === $image ) {
 			$body .= fl_section( fl_group( 'fl-split-copy', fl_heading( $name ) . fl_paragraph( fl_text( $lang, $desc_pl, $desc_en ) ) )
-				. fl_button( fl_text( $lang, 'Kontakt z serwisem', 'Contact the repair team' ), fl_url( 'contact', $lang ) ),
+				. fl_button( fl_text( $lang, 'Kontakt z serwisem', 'Contact the repair team' ), fl_url( 'contact', $lang ) )
+				. fl_repair_photo( $lang, 'fl-section-image fl-repair-photo is-style-fiberlan-full' ),
 				'fl-repair-row', 'fl-repair', $anchor );
 			continue;
 		}
@@ -505,6 +518,7 @@ function fl_home_content( $lang, $existing = '' ) {
 			'Fabryka szkła' => 'Glass factory',
 			'Okolice Bordeaux, Francja' => 'Near Bordeaux, France',
 			'Statki wycieczkowe' => 'Cruise ships',
+			'Spawarka światłowodowa FIBERLAN na pokładzie na tle dziobu statku.' => 'FIBERLAN fibre fusion splicer on deck with the ship’s bow in the background.',
 			'Stocznie międzynarodowe' => 'International shipyards',
 			'Zapytaj o wycenę' => 'Request a quote',
 			'Poznaj nasze usługi' => 'Explore our services',

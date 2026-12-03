@@ -132,14 +132,14 @@ function fl_seed_website() {
 						? fl_home_content( $lang, 'pl' === $lang ? $post->post_content : '' )
 						: $pages[ $key ]( $lang, $post->post_title, $key );
 				} else {
-					list( $image, $sectors, , , $loc_pl, $loc_en, $desc_pl, $desc_en ) = fl_project_examples()[ $key ];
+					list( , $sectors, , , $loc_pl, $loc_en, $desc_pl, $desc_en ) = fl_project_examples()[ $key ];
 					$place = fl_text( $lang, $loc_pl, $loc_en );
 					$desc = fl_text( $lang, $desc_pl, $desc_en );
 					$save['post_excerpt'] = $place;
-					$cover = 'marine' === $key ? fl_diagram( $image, 'fl-case-illustration' )
-						: fl_photo_placeholder( $lang, 'fl-case-illustration', fl_text( $lang, 'fotografia realizacji', 'project photograph' ) );
-					$save['post_content'] = $cover . fl_hero( $lang, $place, $post->post_title, $desc )
-						. fl_report_gallery( $lang )
+					$text_only = fl_project_is_text_only( $key );
+					$cover = 'marine' === $key ? fl_marine_photo( $lang, 'fl-case-illustration fl-marine-cover' ) : '';
+					$save['post_content'] = $cover . fl_hero( $lang, $place, $post->post_title, $desc, '', $text_only ? 'fl-text-project' : '' )
+						. ( $text_only ? '' : fl_report_gallery( $lang ) )
 						. fl_section( fl_button( fl_text( $lang, 'Wszystkie realizacje', 'All projects' ), fl_url( 'projects', $lang ) ) );
 					foreach ( $sectors as $sector ) {
 						wp_set_object_terms( $id, $lang . '-' . $sector, 'fl_sector', true );
