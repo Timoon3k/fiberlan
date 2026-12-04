@@ -17,34 +17,24 @@ add_action( 'init', static function () {
 	}
 } );
 
+function fl_media_gallery_limit( $page ) {
+	return 'projects' === $page ? 36 : 8;
+}
+
 function fl_media_slots() {
-	return array(
+	$slots = array(
 		'about:team', 'services:spawanie', 'services:instalacje', 'services:pomiary',
 		'services:lan', 'services:data-center', 'services:serwis',
 		'home:hero', 'home:spawanie', 'home:instalacje', 'home:pomiary', 'home:lan', 'equipment:hero',
 		'services:hero', 'equipment:fujikura', 'equipment:fluke', 'equipment:viavi', 'equipment:exfo', 'equipment:intro', 'projects:hero',
-		'projects:gallery:0', 'projects:gallery:1', 'projects:gallery:2',
-		'projects:gallery:3', 'projects:gallery:4', 'projects:gallery:5',
-		'projects:gallery:6',
-		'projects:gallery:7',
-		'projects:gallery:8',
-		'projects:gallery:9',
-		'projects:gallery:10',
-		'projects:gallery:11',
-		'projects:gallery:12',
-		'projects:gallery:13',
-		'projects:gallery:14',
-		'projects:gallery:15',
-		'projects:gallery:16',
-		'projects:gallery:17',
-		'projects:gallery:18',
-		'projects:gallery:19',
-		'projects:gallery:20',
-		'projects:gallery:21',
-		'projects:gallery:22',
-		'projects:gallery:23',
-		'home:project:marine', 'report:marine:cover', 'report:marine:gallery:0', 'report:marine:gallery:1', 'report:marine:gallery:2',
+		'home:project:datacenter', 'home:project:telecom', 'home:project:marine', 'report:marine:cover',
 	);
+	foreach ( array( 'projects', 'report:marine' ) as $page ) {
+		for ( $index = 0; $index < fl_media_gallery_limit( $page ); $index++ ) {
+			$slots[] = $page . ':gallery:' . $index;
+		}
+	}
+	return $slots;
 }
 
 add_action( 'admin_menu', static function () {
@@ -291,6 +281,11 @@ function fl_media_first_heading( $block ) {
 }
 
 function fl_media_home_project( $block ) {
+	foreach ( array( 'datacenter', 'telecom', 'marine' ) as $topic ) {
+		if ( fl_media_class( $block, 'fl-project-card-' . $topic ) ) {
+			return $topic;
+		}
+	}
 	$heading = fl_media_first_heading( $block );
 	foreach ( array(
 		'frankfurt' => '/centrum danych|data cent(?:re|er)/iu',
@@ -373,6 +368,20 @@ function fl_media_can_replace( $block, $context, $asset ) {
 		return true;
 	}
 	$starter = get_option( 'fiberlan_starter_media', array() );
+	// Bundled release photographs are replaced only by the matching library copy.
+	$bundled = array(
+		'home:hero' => 'fujikura-fsm-90r-na-blacie.webp',
+		'home:project:datacenter' => 'realizacje-datacenter.webp',
+		'home:project:telecom' => 'realizacje-telekomunikacja.webp',
+		'home:project:marine' => 'realizacje-stocznie.webp',
+		'equipment:hero' => 'fujikura-fsm-90r-komora.webp',
+		'equipment:fujikura' => 'fujikura-fsm-90r-przygotowanie.webp',
+		'equipment:viavi' => 'viavi-cztery-mierniki.webp',
+	);
+	if ( isset( $bundled[ $context ] ) && $src === get_theme_file_uri( 'assets/media/' . $bundled[ $context ] ) ) {
+		$name = wp_basename( (string) get_attached_file( absint( $asset['id'] ?? 0 ) ) );
+		return preg_match( '/^' . preg_quote( pathinfo( $bundled[ $context ], PATHINFO_FILENAME ), '/' ) . '(?:-\d+)?\.webp$/D', $name );
+	}
 	$allowed = array(
 		'home:hero' => 'fujikura-fsm-90r-hero.webp',
 		'equipment:fujikura' => 'fiber-splicer-cleaver-client-photo.jpg',
@@ -466,7 +475,7 @@ function fl_media_prepare_page( $blocks, $lang, $page ) {
 		unset( $block );
 	}
 	if ( 'projects' === $page || 0 === strpos( $page, 'report:' ) ) {
-		$limit = 'projects' === $page ? 24 : 3;
+		$limit = fl_media_gallery_limit( $page );
 		if ( ! fl_layout_find_photo( $blocks, 'fl-project-gallery' ) ) {
 			if ( 'projects' === $page ) {
 				$gallery = '';
@@ -664,6 +673,27 @@ function fl_media_apply_all( $slots ) {
 	}
 	return $report;
 }
+
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || get_option( 'fl_media_417_galleries' )
+		|| ! fl_page_id( 'projects', 'pl' ) || version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.0', '<' ) ) {
+		return;
+	}
+	$complete = true;
+	foreach ( array( 'pl', 'en' ) as $lang ) {
+		foreach ( array( 'projects' => 'projects', 'marine' => 'report:marine' ) as $key => $page ) {
+			$id = fl_page_id( $key, $lang );
+			if ( $id && ! fl_save_managed_page( $id, $lang, $page, '_fl_media_417_gallery', static function ( $post, $lang, $page ) {
+				return serialize_blocks( fl_media_prepare_page( parse_blocks( $post->post_content ), $lang, $page ) );
+			} ) ) {
+				$complete = false;
+			}
+		}
+	}
+	if ( $complete ) {
+		update_option( 'fl_media_417_galleries', true, false );
+	}
+}, 90 );
 
 
 /* Manage translations directly on an attachment, independently of the page copy. */

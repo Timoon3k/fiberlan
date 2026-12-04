@@ -1,10 +1,10 @@
 # Edycja witryny FIBERLAN
 
-## Aktualizacja zdjęć PL/EN · 4.16.0
+## Aktualizacja zdjęć PL/EN · 4.17.0
 
-Zaktualizuj motyw bazowy i wtyczkę FIBERLAN Core do 4.16.0. Otwórz kokpit jako administrator, aby zastosować zmiany w obu wersjach językowych. W menu **FIBERLAN → Import fotografii FIBERLAN** wybierz paczkę `FIBERLAN-4.16-zdjecia-PL-EN.zip`, zaznacz dopasowanie zdjęć PL/EN i wybierz **Importuj paczkę**. Paczka zawiera 22 pliki WebP z przypisaniami i opisami ALT po polsku i angielsku. Ponowny import wykorzystuje istniejące załączniki. W razie pominięcia strony zamknij jej edytor, a następnie użyj opcji **Zastosuj aktualne przypisania**. Po aktualizacji wyczyść cache witryny.
+Zaktualizuj motyw bazowy i wtyczkę FIBERLAN Core do 4.17.0. W paczce WordPress znajduje się też motyw potomny z aktualnym podglądem witryny. Otwórz kokpit jako administrator, a następnie przejdź do **FIBERLAN → Import fotografii FIBERLAN**. Wybierz `FIBERLAN-4.17-zdjecia-PL-EN.zip`, zaznacz dopasowanie fotografii PL/EN i kliknij **Importuj paczkę**. Ponowny import wykorzystuje istniejące załączniki. Jeśli strona była w edycji, zamknij ją i kliknij **Zastosuj aktualne przypisania**. Po aktualizacji wyczyść cache witryny.
 
-Na stronie głównej maska CSS dopasowuje tło zdjęcia Fujikury FSM‑90R do banera. W edytorze można wymienić obraz jak każdy blok **Obraz**. Styl **Pełny kadr** pokazuje pełne ujęcie robocze. Fotografie ze statków są przypisane do realizacji morskich. Pola obrazów w opisach Frankfurtu i Bordeaux można uzupełnić ręcznie w Gutenbergu, kiedy klient przekaże zatwierdzone materiały.
+Fotografie mają osobne opisy ALT dla PL i EN. Galerie pozostają edytowalne jako bloki Gutenberga. Dane wrażliwe i fotografie podpisane danymi zabudowy sieciowej wyłączono z paczki. Frankfurt i Bordeaux pozostają opisami tekstowymi. Film i przykładowe fragmenty pomiarów dostarcza paczka WordPress.
 
 ## Formularz, fotografia okablowania i logotypy · 4.14.0
 

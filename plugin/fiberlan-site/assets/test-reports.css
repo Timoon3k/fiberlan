@@ -1,0 +1,45 @@
+.fl-test-reports {
+  background: #eaf0f5;
+}
+
+.fl-test-reports .fl-test-report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(.85rem, 2vw, 1.5rem);
+  margin-block-start: 1.4rem;
+}
+
+.fl-test-report-grid > .fl-test-report-card {
+  min-width: 0;
+  margin: 0;
+  overflow: clip;
+  background: #fff;
+  border: 1px solid #d6e0e9;
+  border-radius: .65rem;
+}
+
+.fl-test-report-card > .fl-test-report-image {
+  position: relative;
+  margin: 0;
+  background: #eef4f8;
+}
+
+.fl-test-report-card .fl-test-report-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.76;
+  padding: .8rem;
+  object-fit: contain;
+}
+
+.fl-test-report-card > .fl-test-report-copy {
+  margin: 0;
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.fl-test-report-copy > h3 {
+  margin: 0 0 .45rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+  line-height: 1.3;
+}

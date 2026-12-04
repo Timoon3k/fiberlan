@@ -1,0 +1,46 @@
+.fl-workshop-section {
+  background: #eaf0f6;
+}
+
+.fl-workshop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 33rem) minmax(0, 16rem);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+}
+
+.fl-workshop-copy > p {
+  margin-block-start: .8rem;
+  line-height: 1.65;
+}
+
+.fl-workshop-layout > .fl-workshop-video {
+  inline-size: 100%;
+  max-inline-size: 16rem;
+  margin: 0;
+  justify-self: center;
+}
+
+.fl-workshop-video video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: auto 320 / 568;
+  border-radius: .75rem;
+  background: #071b2a;
+  box-shadow: 0 .75rem 1.9rem #0a233238;
+}
+
+.fl-workshop-video figcaption {
+  margin-block: .6rem 0;
+  color: #355069;
+  font-size: .85rem;
+  text-align: center;
+}
+
+@media (max-width: 46rem) {
+  .fl-workshop-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

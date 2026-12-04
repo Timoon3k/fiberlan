@@ -16,6 +16,9 @@ function fl_update_client_photos( $blocks, $page, $lang, $inside = '' ) {
 			}
 		} elseif ( 'home' === $page && fl_layout_has_class( $block, 'fl-project-card' ) ) {
 			$kind = fl_media_home_project( $block );
+			if ( 'marine' === $kind && ! fl_layout_has_class( $block, 'fl-project-card-marine' ) ) {
+				$kind = 'marine-legacy';
+			}
 			if ( fl_project_is_text_only( $kind ) ) {
 				fl_layout_add_class( $block, 'fl-project-card-text' );
 			}
@@ -29,7 +32,7 @@ function fl_update_client_photos( $blocks, $page, $lang, $inside = '' ) {
 			}
 			if ( 'marine' === $page && fl_layout_has_class( $block, 'fl-case-illustration' ) ) {
 				$block = parse_blocks( fl_marine_photo( $lang, 'fl-case-illustration fl-marine-cover' ) )[0];
-			} elseif ( 'marine' === $kind && fl_layout_has_class( $block, 'fl-project-image' ) ) {
+			} elseif ( 'marine-legacy' === $kind && fl_layout_has_class( $block, 'fl-project-image' ) ) {
 				$block = parse_blocks( fl_marine_photo( $lang, 'fl-project-image' ) )[0];
 			} elseif ( 'repair' === $kind && fl_layout_has_class( $block, 'fl-section-image' )
 				&& ( fl_layout_has_class( $block, 'fl-repair-photo' ) || fl_media_is_placeholder( $block )
@@ -59,7 +62,7 @@ function fl_update_client_photos( $blocks, $page, $lang, $inside = '' ) {
 			&& ! fl_layout_find_photo( $children, 'fl-section-image' ) ) {
 			fl_layout_insert_last( $block, parse_blocks( fl_repair_photo( $lang, 'fl-section-image fl-repair-photo is-style-fiberlan-full' ) )[0] );
 		}
-		if ( 'home' === $page && 'marine' === $kind && fl_layout_has_class( $block, 'fl-project-card' )
+		if ( 'home' === $page && 'marine-legacy' === $kind && fl_layout_has_class( $block, 'fl-project-card' )
 			&& ! fl_layout_find_photo( $children, 'fl-project-image' ) ) {
 			fl_layout_insert_first( $block, parse_blocks( fl_marine_photo( $lang, 'fl-project-image' ) )[0] );
 		}

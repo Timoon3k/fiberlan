@@ -8,6 +8,7 @@ function fiberlan_photo_sizes( $class ) {
 		'fl-card-image'     => '(max-width: 37.5rem) 92vw, (max-width: 64rem) 45vw, (max-width: 106rem) 22vw, 23rem',
 		'fl-section-image'  => '(max-width: 48rem) 92vw, (max-width: 106rem) 43vw, 45rem',
 		'fl-project-image'  => '(max-width: 37.5rem) 32vw, (max-width: 64rem) 30vw, 22rem',
+		'fl-gallery-placeholder' => '(max-width: 37.5rem) 92vw, (max-width: 60rem) 45vw, (max-width: 100rem) 30vw, 29rem',
 		'fl-subhero-visual' => '(max-width: 48rem) 92vw, 43vw',
 	);
 	return $sizes[ $class ] ?? '';
@@ -78,9 +79,14 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 	$same_attachment = $id && isset( $original[ $filename ] ) && $id === (int) $original[ $filename ]
 		&& $src === wp_get_attachment_image_url( $id, 'full' );
 	$theme_original = $src && $src === get_theme_file_uri( 'assets/media/' . $filename );
-	$camera = 'fujikura-fsm-90r-hero.webp';
-	$ribbon = 'fl-hero-figure' === $class && (
+	$camera = 'fujikura-fsm-90r-na-blacie.webp';
+	$full_scene = 'fl-hero-figure' === $class && (
 		( $theme_original && $filename === $camera ) ||
+		( $id && preg_match( '/^fujikura-fsm-90r-na-blacie(?:-\d+)?\.webp$/D', $filename )
+			&& $src === wp_get_attachment_image_url( $id, 'full' ) && get_post_meta( $id, '_fl_media_hash', true ) )
+	);
+	$ribbon = 'fl-hero-figure' === $class && (
+		( $theme_original && 'fujikura-fsm-90r-hero.webp' === $filename ) ||
 		( $id && preg_match( '/^fujikura-fsm-90r-hero(?:-\d+)?\.webp$/D', $filename )
 			&& $src === wp_get_attachment_image_url( $id, 'full' ) && get_post_meta( $id, '_fl_media_hash', true ) )
 	);
@@ -93,8 +99,12 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 	if ( $hero ) {
 		$image->set_attribute( 'fetchpriority', 'high' );
 	}
+	if ( $full_scene ) {
+		$image->set_attribute( 'width', '1440' );
+		$image->set_attribute( 'height', '1080' );
+	}
 	$updated = $image->get_updated_html();
-	if ( ! $webp && ! $ribbon ) {
+	if ( ! $webp && ! $ribbon && ! $full_scene ) {
 		return $updated;
 	}
 	// Only the supplied photograph matches the traced silhouette. Library replacements use the normal frame.
@@ -112,16 +122,23 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 		);
 	}
 	$scene = $ribbon ? 'fl-splicer-scene fl-splicer-scene--90r' : ( $cutout ? 'fl-splicer-scene' : '' );
+	if ( $full_scene ) {
+		$scene = 'fl-splicer-photo';
+	}
 	if ( in_array( $class, array( 'fl-section-image', 'fl-card-image' ), true ) && 'fluke-networks-versiv-2-client-photo.jpg' === $filename ) {
 		$scene = 'fl-fluke-cutout';
 	}
-	if ( ( $cutout || $ribbon ) && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' ) && false === strpos( $updated, 'wp-lightbox-container' ) ) {
+	if ( ( $cutout || $ribbon || $full_scene ) && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' ) && false === strpos( $updated, 'wp-lightbox-container' ) ) {
 		$end = strrpos( $updated, '</figure>' );
 		if ( false !== $end ) {
-			$updated = substr_replace( $updated, fiberlan_splicer_details( $ribbon ), $end, 0 );
+			$updated = substr_replace( $updated, fiberlan_splicer_details( $ribbon || $full_scene ), $end, 0 );
 		}
 	}
-	// Serve the original camera file in the hero so the controls and display retain their detail.
+	// Serve the full camera frame with a smaller rendition for narrow screens.
+	if ( $full_scene ) {
+		$sizes = '(max-width: 52rem) 92vw, (max-width: 106rem) 48vw, 52rem';
+		$webp = get_theme_file_uri( 'assets/media/fujikura-fsm-90r-na-blacie-720.webp' ) . ' 720w, ' . $src . ' 1440w';
+	}
 	$mobile = $ribbon ? sprintf( '<source media="(max-width: 40rem)" type="image/webp" srcset="%s">', esc_url( get_theme_file_uri( 'assets/media/fujikura-fsm-90r-hero-720.webp' ) ) ) : '';
 	$source = sprintf( '<picture%s%s>%s<source type="%s" srcset="%s"%s>',
 		$scene ? ' class="' . esc_attr( $scene ) . '"' : '',

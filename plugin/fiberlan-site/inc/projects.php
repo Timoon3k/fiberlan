@@ -32,10 +32,16 @@ function fl_projects_render( $attrs ) {
 		$args['tax_query'] = array( array( 'taxonomy' => 'fl_sector', 'field' => 'slug', 'terms' => $filter ) );
 	}
 	$projects = get_posts( $args );
+	$has_text_archive = false !== strpos( get_post_field( 'post_content', $parent ), 'fl-project-text-archive' );
 	$html .= '</nav><div class="fl-case-grid">';
+	$photographic_cases = '';
+	$text_cases = '';
 	foreach ( $projects as $project ) {
 		$key = get_post_meta( $project->ID, '_fl_page_key', true );
 		$text_only = fl_project_is_text_only( $key );
+		if ( $text_only && $has_text_archive && '' === $filter ) {
+			continue;
+		}
 		$image = '';
 		if ( ! $text_only ) {
 			$image = 'marine' === $key ? '' : get_the_post_thumbnail( $project, 'medium_large' );
@@ -44,13 +50,44 @@ function fl_projects_render( $attrs ) {
 				$image = fl_project_image( parse_blocks( $project->post_content ), $fallback ) ?: $fallback;
 			}
 		}
-		$html .= '<article' . ( $text_only ? ' class="fl-case-text"' : '' ) . '><a href="' . esc_url( get_permalink( $project ) ) . '">' . $image
+		$card = '<article' . ( $text_only ? ' class="fl-case-text"' : '' ) . '><a href="' . esc_url( get_permalink( $project ) ) . '">' . $image
 			. '<h3>' . esc_html( get_the_title( $project ) ) . '</h3></a><p>' . esc_html( $project->post_excerpt ) . '</p></article>';
+		if ( $text_only ) {
+			$text_cases .= $card;
+		} else {
+			$photographic_cases .= $card;
+		}
 	}
-	if ( ! $projects ) {
+	$html .= $photographic_cases;
+	if ( $photographic_cases && $text_cases ) {
+		$html .= '<h3 class="fl-case-text-heading">' . esc_html( fl_text( $lang, 'Pozostałe realizacje', 'Other projects' ) ) . '</h3>';
+	}
+	$html .= $text_cases;
+	if ( ! $photographic_cases && ! $text_cases ) {
 		$html .= '<p>' . esc_html( $attrs['empty'] ) . '</p>';
 	}
 	return '<div id="portfolio">' . $html . '</div></div>';
+}
+
+function fl_projects_text_archive( $lang ) {
+	$cards = '';
+	$examples = fl_project_examples();
+	foreach ( array( 'frankfurt', 'bordeaux' ) as $key ) {
+		$id = fl_page_id( $key, $lang );
+		if ( ! $id || ( 'publish' !== get_post_status( $id ) && empty( $GLOBALS['fl_building_site'] ) ) ) {
+			continue;
+		}
+		$url = fl_url( $key, $lang );
+		$title = esc_html( get_the_title( $id ) );
+		$place = get_post_field( 'post_excerpt', $id ) ?: fl_text( $lang, $examples[ $key ][4], $examples[ $key ][5] );
+		$heading = '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading"><a href="' . esc_url( $url ) . '">' . $title . '</a></h3><!-- /wp:heading -->';
+		$cards .= fl_group( 'fl-case-text', $heading . fl_paragraph( $place ), 'article' );
+	}
+	if ( ! $cards ) {
+		return '';
+	}
+	return fl_section( fl_heading( fl_text( $lang, 'Pozostałe realizacje', 'Other projects' ) )
+		. fl_group( 'fl-case-grid', $cards ), 'fl-wide', 'fl-project-text-archive' );
 }
 
 // Read the first real image even when the editor moves it into a Group or Gallery.
@@ -83,6 +120,143 @@ function fl_project_image( $blocks, &$fallback = '', &$representative = false ) 
 	}
 	return '';
 }
+
+/** Use the saved headings to locate the two general areas on existing sites. */
+function fl_project_feature_anchor( $block ) {
+	$heading = fl_media_first_heading( $block );
+	if ( preg_match( '/^(centra danych|data centres)/iu', $heading ) ) {
+		return 'centra-danych';
+	}
+	if ( preg_match( '/^(magistrale operatorskie|carrier backbone networks)/iu', $heading ) ) {
+		return 'telekomunikacja';
+	}
+	return '';
+}
+
+function fl_update_project_feature_anchors( &$blocks ) {
+	foreach ( $blocks as &$block ) {
+		if ( fl_layout_has_class( $block, 'fl-project-feature' ) && empty( $block['attrs']['anchor'] ) ) {
+			$anchor = fl_project_feature_anchor( $block );
+			if ( $anchor && is_string( $block['innerContent'][0] ?? null ) ) {
+				$tag = new WP_HTML_Tag_Processor( $block['innerContent'][0] );
+				if ( $tag->next_tag() && ! $tag->get_attribute( 'id' ) ) {
+					$tag->set_attribute( 'id', $anchor );
+					$block['attrs']['anchor']   = $anchor;
+					$block['innerContent'][0] = $tag->get_updated_html();
+				}
+			}
+		}
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			fl_update_project_feature_anchors( $block['innerBlocks'] );
+		}
+	}
+}
+
+function fl_project_feature_anchors( $blocks ) {
+	$anchors = array();
+	foreach ( $blocks as $block ) {
+		if ( fl_layout_has_class( $block, 'fl-project-feature' ) ) {
+			$default = fl_project_feature_anchor( $block );
+			if ( $default ) {
+				$anchors[ $default ] = $block['attrs']['anchor'] ?? $default;
+			}
+		} elseif ( ! empty( $block['innerBlocks'] ) ) {
+			$anchors += fl_project_feature_anchors( $block['innerBlocks'] );
+		}
+	}
+	return $anchors;
+}
+
+function fl_home_project_links( $lang ) {
+	$archive_id = fl_page_id( 'projects', $lang );
+	$archive = fl_url( 'projects', $lang );
+	$home_links = array( 'marine' => fl_url( 'marine', $lang ) );
+	if ( $archive_id && $archive ) {
+		$content = (string) get_post_field( 'post_content', $archive_id );
+		$anchors = $content ? fl_project_feature_anchors( parse_blocks( $content ) ) : array( 'centra-danych' => 'centra-danych', 'telekomunikacja' => 'telekomunikacja' );
+		$home_links['datacenter'] = $archive . '#' . rawurlencode( $anchors['centra-danych'] ?? 'portfolio' );
+		$home_links['telecom']    = $archive . '#' . rawurlencode( $anchors['telekomunikacja'] ?? 'portfolio' );
+	}
+	return $home_links;
+}
+
+function fl_update_home_project_grid( &$blocks, $lang, $build = false ) {
+	foreach ( $blocks as &$block ) {
+		if ( fl_layout_has_class( $block, 'fl-project-grid' ) ) {
+			if ( ! $build && fl_layout_has_class( $block, 'fl-project-grid-featured' ) ) {
+				return false;
+			}
+			$replacement = parse_blocks( fiberlan_home_projects_grid( $lang, fl_home_project_links( $lang ) ) )[0];
+			foreach ( $block['innerBlocks'] as $card ) {
+				if ( ! fl_layout_has_class( $card, 'fl-project-card' ) || ! fl_media_home_project( $card ) ) {
+					fl_layout_insert_last( $replacement, $card );
+				}
+			}
+			$block = $replacement;
+			return true;
+		}
+		if ( ! empty( $block['innerBlocks'] ) && fl_update_home_project_grid( $block['innerBlocks'], $lang, $build ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+function fl_home_projects_localize( $content, $lang, $build = false ) {
+	if ( ! function_exists( 'fiberlan_home_projects_grid' ) ) {
+		return $content;
+	}
+	$blocks = parse_blocks( $content );
+	return fl_update_home_project_grid( $blocks, $lang, $build ) ? serialize_blocks( $blocks ) : $content;
+}
+
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || get_option( 'fl_projects_417_complete' )
+		|| ! function_exists( 'fiberlan_home_projects_grid' )
+		|| version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.0', '<' ) ) {
+		return;
+	}
+	$complete = true;
+	foreach ( array( 'pl', 'en' ) as $lang ) {
+		$home = fl_page_id( 'home', $lang );
+		$archive = fl_page_id( 'projects', $lang );
+		if ( ! $home || ! $archive ) {
+			$complete = false;
+			continue;
+		}
+		if ( ! fl_save_managed_page( $archive, $lang, 'projects', '_fl_projects_417', static function ( $post ) {
+			$blocks = parse_blocks( $post->post_content );
+			fl_update_project_feature_anchors( $blocks );
+			return serialize_blocks( $blocks );
+		} ) ) {
+			$complete = false;
+			continue;
+		}
+		if ( ! fl_save_managed_page( $home, $lang, 'home', '_fl_projects_417', static function ( $post, $lang ) {
+			return fl_home_projects_localize( $post->post_content, $lang );
+		} ) ) {
+			$complete = false;
+		}
+	}
+	if ( $complete ) {
+		update_option( 'fl_projects_417_complete', true, false );
+	}
+}, 85 );
+
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	foreach ( array( 'pl', 'en' ) as $lang ) {
+		$id = fl_page_id( 'projects', $lang );
+		if ( $id ) {
+			fl_save_managed_page( $id, $lang, 'projects', '_fl_projects_text_archive_417', static function ( $post, $lang ) {
+				return fl_layout_find_photo( parse_blocks( $post->post_content ), 'fl-project-text-archive' )
+					? $post->post_content : $post->post_content . "\n" . fl_projects_text_archive( $lang );
+			} );
+		}
+	}
+}, 96 );
 
 add_action( 'admin_post_fl_create_project', static function () {
 	check_admin_referer( 'fl_create_project' );

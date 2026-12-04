@@ -233,35 +233,40 @@ function fl_services_content( $lang, $title ) {
 		$techniques = 'data-center' === $anchor ? fl_ribbon_techniques( $lang ) : '';
 		$body .= fl_section( fl_group( 'fl-split-copy', $copy ) . $visual . $techniques, 'fl-split', $index % 2 ? 'fl-alternate' : '', $anchor );
 	}
-	return $body;
+	return $body . fl_test_report_examples( $lang );
 }
 
 function fl_equipment_content( $lang, $title ) {
 	$items = array(
-		array( 'fiber-splicer-cleaver-client-photo.jpg', 'Fujikura FSM-62S', 'Fujikura FSM-62S',
+		array( 'fujikura', 'Spawarki Fujikura FSM-90R i serii S', 'Fujikura FSM-90R and S-series splicers',
 			'Mamy cztery spawarki jednowłóknowe Fujikura z modeli FSM-62S i FSM-70S. Serię S wykorzystujemy w klasycznych instalacjach i magistralach. Do jednoczesnego łączenia wielu włókien w centrach danych wykorzystujemy serię R do spawów taśmowych Ribbon.',
 			'We have four single-fibre Fujikura splicers across the FSM-62S and FSM-70S models. We use the S series on conventional installations and backbones, and R-series ribbon splicers for joining multiple fibres in a single operation in data centres.', 'spawanie' ),
 		array( 'fluke-networks-versiv-2-client-photo.jpg', 'Fluke Networks DSX-5000', 'Fluke Networks DSX-5000',
 			'Dwoma analizatorami Fluke Networks certyfikujemy okablowanie miedziane oraz tory optyczne w zakresie Tier 1. Mierzymy długość i tłumienie, sprawdzamy stan złączy i przygotowujemy raporty odbiorowe. DSX-5000 służy do certyfikacji okablowania miedzianego, a zdjęcie przedstawia platformę Versiv 2 z ekranem FiberInspector Pro.',
 			'Our two Fluke Networks analysers certify copper cabling and perform Tier 1 optical testing. We measure link length and loss, inspect connectors and prepare acceptance reports. The DSX-5000 certifies copper cabling. The photo shows the Versiv 2 platform displaying FiberInspector Pro.', 'lan' ),
-		array( 'viavi-mpolx-client-photo.jpg', 'VIAVI SmartClass Fiber MPOLx', 'VIAVI SmartClass Fiber MPOLx',
-			'Dwa przyrządy VIAVI pozwalają nam testować jednomodowe i wielomodowe tory MPO/MTP. W instalacjach o dużej gęstości sprawdzamy polaryzację, czystość złączy i parametry transmisyjne poszczególnych włókien.',
-			'Our two VIAVI instruments test single-mode and multimode MPO/MTP links. In high-density installations we check polarity, connector cleanliness and transmission performance for individual fibres.', 'data-center' ),
+		array( 'viavi', 'VIAVI SmartClass Fiber MPOLx', 'VIAVI SmartClass Fiber MPOLx',
+			'Dwa zestawy VIAVI SmartClass Fiber MPOLx pozwalają nam testować jednomodowe i wielomodowe tory MPO/MTP. W instalacjach o dużej gęstości sprawdzamy polaryzację, czystość złączy i parametry transmisyjne poszczególnych włókien.',
+			'Our two VIAVI SmartClass Fiber MPOLx sets test single-mode and multimode MPO/MTP links. In high-density installations we check polarity, connector cleanliness and transmission performance for individual fibres.', 'data-center' ),
 		array( 'service-splice', 'Reflektometry EXFO', 'EXFO optical time-domain reflectometers',
 			'Mamy trzy reflektometry EXFO do pomiarów na długościach fal 1310, 1550 i 1625 nm. W badaniach Tier 2 oceniamy poszczególne spawy i złącza oraz lokalizujemy uszkodzenia na długich trasach operatorskich.',
 			'We have three EXFO OTDRs for measurements at 1310, 1550 and 1625 nm. Tier 2 testing lets us assess individual splices and connectors and pinpoint faults on long carrier routes.', 'pomiary' ),
 	);
+	$client_assets = fl_equipment_client_assets();
 	$body = fl_hero( $lang, 'FIBERLAN SC', $title, fl_text( $lang,
 		'Korzystamy z precyzyjnych spawarek i mierników Fujikura, Fluke Networks, EXFO oraz VIAVI. Sprzęt dobieramy do wymagań instalacji, a pomiary dokumentujemy zgodnie z zakresem odbioru.',
 		'We use precision splicers and test instruments from Fujikura, Fluke Networks, EXFO and VIAVI. We choose equipment for each installation and document testing against the handover requirements.'
-	), fl_photo_placeholder( $lang, 'fl-subhero-visual', fl_text( $lang, 'fotografia zaplecza technicznego', 'technical equipment' ) ), 'fl-equipment-hero' );
+	), fl_equipment_client_image( $client_assets['hero'], $lang, 'fl-subhero-visual' ), 'fl-equipment-hero' );
 
 	$catalogue = '';
 	foreach ( $items as list( $image, $pl, $en, $copy_pl, $copy_en, $anchor ) ) {
 		$name = fl_text( $lang, $pl, $en );
-		$visual = 'service-splice' === $image
-			? fl_photo_placeholder( $lang, 'fl-section-image', $name )
-			: fl_equipment_visual( $image, $lang );
+		if ( isset( $client_assets[ $image ] ) ) {
+			$visual = fl_equipment_client_image( $client_assets[ $image ], $lang, 'fl-section-image' );
+		} else {
+			$visual = 'service-splice' === $image
+				? fl_photo_placeholder( $lang, 'fl-section-image', $name )
+				: fl_equipment_visual( $image, $lang );
+		}
 		$copy = fl_heading( $name ) . fl_paragraph( fl_text( $lang, $copy_pl, $copy_en ) )
 			. fl_button( fl_text( $lang, 'Zobacz powiązaną usługę', 'View related service' ), fl_url( 'services', $lang ) . '#' . $anchor );
 		$catalogue .= fl_group( 'fl-equipment-item', $visual . fl_group( 'fl-equipment-copy', $copy ), 'article' );
@@ -347,7 +352,7 @@ function fl_projects_content( $lang, $title ) {
 		'Since 2006, we have delivered hundreds of projects across Poland and Europe. As a subcontractor, we support general contractors, major telecom operators such as T-Mobile, Orange and PLUS, as well as SMEs and property developers. Explore selected areas of our work below.'
 	);
 	$cases = array(
-		array(
+		'centra-danych' => array(
 			'Centra Danych (Data Center) – wdrożenia MPO/MTP i Ribbon',
 			'Data centres — MPO/MTP and Ribbon installations',
 			'Wykonanie wysoko wydajnych połączeń wielowłóknowych w technologii taśmowej (Ribbon) oraz systemach MPO/MTP. Certyfikacja torów optycznych miernikami Viavi pod kątem transmisji 100G/400G.',
@@ -365,7 +370,7 @@ function fl_projects_content( $lang, $title ) {
 			'Kompleksowe wykonanie pionów światłowodowych oraz wyposażenie pomieszczeń teletechnicznych. Przygotowanie dokumentacji powykonawczej do odbiorów inwestorskich.',
 			'Complete fibre riser installations and telecommunications room fit-outs, including as-built documentation for investor handover.'
 		),
-		array(
+		'telekomunikacja' => array(
 			'Magistrale operatorskie i serwis awaryjny',
 			'Carrier backbone networks and emergency maintenance',
 			'Spawanie muf liniowych w studniach kablowych, precyzyjna lokalizacja uszkodzeń na rozległych odcinkach traktów oraz szybkie przywracanie łączności w trybie 24/7.',
@@ -374,11 +379,11 @@ function fl_projects_content( $lang, $title ) {
 	);
 	$cards = '';
 	$gallery = '';
-	foreach ( $cases as $case ) {
+	foreach ( $cases as $anchor => $case ) {
 		$cards .= fl_group( 'fl-project-feature',
 			fl_heading( fl_text( $lang, $case[0], $case[1] ), 3 )
 			. fl_paragraph( fl_text( $lang, 'Zakres prac', 'Scope of work' ), 'fl-project-feature-label' )
-			. fl_paragraph( fl_text( $lang, $case[2], $case[3] ) ), 'article' );
+			. fl_paragraph( fl_text( $lang, $case[2], $case[3] ) ), 'article', is_string( $anchor ) ? $anchor : '' );
 		$gallery .= fl_photo_placeholder( $lang, 'fl-gallery-placeholder',
 			fl_text( $lang, $case[0], $case[1] ) );
 	}
@@ -395,7 +400,8 @@ function fl_projects_content( $lang, $title ) {
 	$photos = fl_section(
 		fl_heading( fl_text( $lang, 'Galeria realizacji', 'Project gallery' ) )
 		. fl_group( 'fl-project-gallery', $gallery . implode( '', fl_gallery_extra_slots( $lang ) ) ), 'fl-wide', 'fl-project-photos' );
-	return fl_hero( $lang, 'FIBERLAN SC', $title, $lead, fl_photo_placeholder( $lang, 'fl-subhero-visual', fl_text( $lang, 'infrastruktura centrum danych', 'data centre infrastructure' ) ), 'fl-projects-hero' ) . $catalogue . fl_operator_section( $lang ) . $showcase . $photos;
+	return fl_hero( $lang, 'FIBERLAN SC', $title, $lead, fl_photo_placeholder( $lang, 'fl-subhero-visual', fl_text( $lang, 'infrastruktura centrum danych', 'data centre infrastructure' ) ), 'fl-projects-hero' )
+		. $catalogue . fl_operator_section( $lang ) . $showcase . $photos . fl_projects_text_archive( $lang );
 }
 
 
@@ -444,7 +450,8 @@ function fl_home_content( $lang, $existing = '' ) {
 	$registry = WP_Block_Patterns_Registry::get_instance();
 	$patterns = array();
 	foreach ( array( 'hero', 'experience', 'services', 'projects' ) as $section ) {
-		$patterns[] = $registry->get_registered( 'fiberlan/home-' . $section )['content'];
+		$pattern = $registry->get_registered( 'fiberlan/home-' . $section )['content'];
+		$patterns[] = 'projects' === $section ? fl_home_projects_localize( $pattern, $lang, true ) : $pattern;
 	}
 	$links = array(
 		'Wycena instalacji światłowodowej' => fl_url( 'contact', $lang ),
@@ -473,7 +480,7 @@ function fl_home_content( $lang, $existing = '' ) {
 	$replace['>Zapytaj o usługę</a>'] = '>' . fl_text( $lang, 'Wszystkie usługi', 'All services' ) . '</a>';
 	$replace['>Zapytaj o realizacje</a>'] = '>' . fl_text( $lang, 'Zobacz realizacje', 'View our projects' ) . '</a>';
 	if ( $existing ) {
-		$html = strtr( $existing, $replace );
+		$html = fl_home_projects_localize( strtr( $existing, $replace ), $lang, true );
 		if ( false !== strpos( $html, 'fl-ribbon' ) ) {
 			return $html;
 		}

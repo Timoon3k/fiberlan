@@ -104,10 +104,11 @@ function fl_seo_image( $id ) {
 	}
 	$image = get_post_thumbnail_id( $id );
 	if ( ! $image && in_array( (int) $id, array( fl_page_id( 'home', 'pl' ), fl_page_id( 'home', 'en' ) ), true ) ) {
-		$camera = 'fujikura-fsm-90r-hero';
 		$content = (string) get_post_field( 'post_content', $id );
-		if ( false !== strpos( $content, $camera ) && is_file( get_theme_file_path( 'assets/media/' . $camera . '.webp' ) ) ) {
-			return array( get_theme_file_uri( 'assets/media/' . $camera . '.webp' ), 1440, 1080 );
+		foreach ( array( 'fujikura-fsm-90r-na-blacie', 'fujikura-fsm-90r-hero' ) as $camera ) {
+			if ( false !== strpos( $content, $camera ) && is_file( get_theme_file_path( 'assets/media/' . $camera . '.webp' ) ) ) {
+				return array( get_theme_file_uri( 'assets/media/' . $camera . '.webp' ), 1440, 1080 );
+			}
 		}
 	}
 	if ( ! $image ) {

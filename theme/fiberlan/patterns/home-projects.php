@@ -27,41 +27,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"fl-project-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group fl-project-grid">
-<!-- wp:group {"tagName":"article","className":"fl-project-card fl-project-card-text","layout":{"type":"default"}} -->
-<article class="wp-block-group fl-project-card fl-project-card-text">
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Centrum danych</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Frankfurt nad Menem, Niemcy</p>
-<!-- /wp:paragraph -->
-</article>
-<!-- /wp:group -->
-<!-- wp:group {"tagName":"article","className":"fl-project-card fl-project-card-text","layout":{"type":"default"}} -->
-<article class="wp-block-group fl-project-card fl-project-card-text">
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Fabryka szkła</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Okolice Bordeaux, Francja</p>
-<!-- /wp:paragraph -->
-</article>
-<!-- /wp:group -->
-<!-- wp:group {"tagName":"article","className":"fl-project-card","layout":{"type":"default"}} -->
-<article class="wp-block-group fl-project-card">
-<?php echo fiberlan_image_block( 'spawarka-na-dziobie.webp', 'Spawarka światłowodowa FIBERLAN na pokładzie na tle dziobu statku.', 'fl-project-image' ); ?>
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Statki wycieczkowe</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Stocznie międzynarodowe</p>
-<!-- /wp:paragraph -->
-</article>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
+<?php echo fiberlan_home_projects_grid( 'pl', function_exists( 'fl_home_project_links' ) ? fl_home_project_links( 'pl' ) : array() ); ?>
 </div>
 <!-- /wp:group -->
 </section>
