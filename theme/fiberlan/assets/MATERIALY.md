@@ -17,14 +17,15 @@ Krój uzupełniający Manrope pochodzi z dystrybucji motywu WordPress Twenty Twe
 
 W katalogu sprzętu maska `diagrams/fluke-versiv-mask.svg` pokazuje na przezroczystym tle oba urządzenia Versiv 2. Opis karty Fluke Networks DSX-5000 wskazuje, że fotografia przedstawia platformę Versiv 2 z widocznym ekranem FiberInspector Pro. Styl **Pełny kadr** pokazuje oryginalną fotografię wraz z tłem.
 
-## Fotografie klienta · 4.16.3
+## Fotografie klienta · 4.16.3–4.17.1
 
 | Wariant WebP | Plik z archiwum klienta |
 | --- | --- |
 | `spawarka-na-dziobie.webp` | `22/WhatsApp Image 2026-11-24 at 12.17.29 (1).jpeg` |
+| `spawarka-fiberlan-na-burcie.webp` | `22/WhatsApp Image 2026-11-24 at 12.17.29 (3).jpeg` |
 | `technik-spawanie-swiatlowodow.webp` | `0/WhatsApp Image 2026-11-24 at 10.09.57 (22).jpeg` |
 
-Na stronie głównej pliki Fujikury FSM‑90R zachowują dotychczasowe kadry. Blat i cienie styku renderuje CSS.
+Na stronie głównej położenie kadru Fujikury FSM‑90R i kontrast reguluje CSS. Zdjęcie zachowuje rzeczywisty blat i cienie sprzętu. Nagłówek „Sprzęt” pokazuje pełny kadr spawarki ustawionej przy burcie.
 
 Flagi w przełączniku języka to warianty PNG flag państwowych z Wikimedia Commons. [Polska](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) · [Wielka Brytania](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom.svg)
 

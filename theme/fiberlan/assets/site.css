@@ -1984,7 +1984,7 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
 .fl-subhero.fl-equipment-hero:has(.fl-subhero-visual) .fl-subhero-visual:not(.fl-client-cutout) {
   border: 0; background: transparent; opacity: 1;
 }
-.fl-subhero.fl-equipment-hero:has(.fl-subhero-visual) .fl-subhero-visual:not(.fl-client-cutout) > img {
+.fl-subhero.fl-equipment-hero:has(.fl-subhero-visual) .fl-subhero-visual:not(.fl-client-cutout,.fl-equipment-scene) > img {
   aspect-ratio: auto; max-height: clamp(19rem,31vw,29rem); object-fit: contain; background: transparent;
 }
 .fl-project-photos .fl-project-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -2050,7 +2050,7 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
   overflow: hidden; background: #142f40;
 }
 .fl-subhero:is(.fl-equipment-hero,.fl-projects-hero):has(.fl-subhero-visual) .fl-subhero-visual::after { display:none; content:none; }
-.fl-subhero:is(.fl-equipment-hero,.fl-projects-hero):has(.fl-subhero-visual) .fl-subhero-visual:not(.fl-client-cutout) img:not([src$=".svg"]) {
+.fl-subhero:is(.fl-equipment-hero,.fl-projects-hero):has(.fl-subhero-visual) .fl-subhero-visual:not(.fl-client-cutout,.fl-equipment-scene) img:not([src$=".svg"]) {
   width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: none; object-fit: cover; object-position: 50% 52%; display: block;
 }
 .fl-subhero.fl-equipment-hero:has(.fl-subhero-visual) .fl-subhero-visual.fl-client-cutout { background: transparent; }
@@ -2259,6 +2259,7 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
   background: transparent;
 }
 .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-photo img {
+  filter: contrast(1.045) brightness(.98);
   mask-image: linear-gradient(90deg, transparent, #000 4.5%);
 }
 @media (min-width: 52.01rem) {
@@ -2274,13 +2275,15 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
   .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-photo {
     position: absolute;
     inset: 0;
+    max-inline-size: 61rem;
+    margin-inline-start: auto;
   }
   .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-photo img {
     height: 100%;
     object-fit: cover;
-    object-position: center 43%;
+    object-position: center 36.5%;
     mask-image:
-      linear-gradient(90deg, transparent, #000 4.75%),
+      linear-gradient(90deg, transparent, #0009 3.25%, #000 7.5%),
       linear-gradient(180deg, #0008, #000 7%, #000 97%, #000b);
     mask-composite: intersect;
   }
@@ -2305,9 +2308,9 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
     margin-inline: calc(-1 * var(--fl-photo-bleed));
   }
   .fl-hero-figure:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) .fl-splicer-photo img {
-    aspect-ratio: 1.65;
+    aspect-ratio: 1.55;
     object-fit: cover;
-    object-position: center 57%;
+    object-position: center 43%;
     mask-image: linear-gradient(180deg, transparent, #000 15%);
   }
 }
@@ -2555,3 +2558,21 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
 .fl-project-text-archive .fl-case-text > :is(h3,p) { margin: 0; }
 .fl-project-text-archive .fl-case-text > p { margin-block-start: .5rem; }
 .fl-project-text-archive h3 a { color: inherit; }
+
+/* Preserve the entire camera frame, including the rail under the splicer. */
+.fl-subhero.fl-equipment-hero:has(.fl-equipment-scene) .fl-equipment-scene {
+  max-inline-size: 41rem;
+  justify-self: end;
+  border: 1px solid #6fa2c04d;
+  border-radius: .65rem;
+  box-shadow: 0 .45rem 1.7rem #04172466;
+}
+.fl-subhero.fl-equipment-hero > .fl-split > .fl-subhero-visual.fl-equipment-scene { grid-row: auto; }
+.fl-subhero.fl-equipment-hero:has(.fl-equipment-scene) .fl-equipment-scene img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  filter: contrast(1.045) brightness(1.025);
+}
+@media (max-width: 48rem) {
+  .fl-subhero.fl-equipment-hero:has(.fl-equipment-scene) .fl-equipment-scene { justify-self: center; }
+}

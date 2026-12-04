@@ -329,6 +329,12 @@ function fl_media_can_replace( $block, $context, $asset ) {
 		return fl_media_class( $block, 'fl-representative-photo' ) ||
 			( ! empty( $asset['full_frame'] ) && false === strpos( $block['attrs']['className'] ?? '', 'is-style-' ) );
 	}
+	if ( 'equipment:hero' === $context && fl_media_class( $block, 'fl-equipment-scene' ) ) {
+		$incoming = wp_basename( (string) get_attached_file( absint( $asset['id'] ?? 0 ) ) );
+		if ( preg_match( '/^fujikura-fsm-90r-komora(?:-\d+)?\.webp$/D', $incoming ) ) {
+			return false;
+		}
+	}
 	$history = get_option( 'fl_media_previous_assignments', array() );
 	$attached = (string) get_attached_file( $id );
 	if ( 'services:lan' === $context && ( fl_withdrawn_patch_panel( $attached ) ||
@@ -374,7 +380,7 @@ function fl_media_can_replace( $block, $context, $asset ) {
 		'home:project:datacenter' => 'realizacje-datacenter.webp',
 		'home:project:telecom' => 'realizacje-telekomunikacja.webp',
 		'home:project:marine' => 'realizacje-stocznie.webp',
-		'equipment:hero' => 'fujikura-fsm-90r-komora.webp',
+		'equipment:hero' => 'spawarka-fiberlan-na-burcie.webp',
 		'equipment:fujikura' => 'fujikura-fsm-90r-przygotowanie.webp',
 		'equipment:viavi' => 'viavi-cztery-mierniki.webp',
 	);

@@ -5,9 +5,9 @@ defined( 'ABSPATH' ) || exit;
 function fl_equipment_client_assets() {
 	return array(
 		'hero'     => array(
-			'fujikura-fsm-90r-komora.webp',
-			'Zbliżenie na otwartą komorę spawarki taśmowej Fujikura FSM-90R.',
-			'Close-up of the open chamber of a Fujikura FSM-90R ribbon fusion splicer.',
+			'spawarka-fiberlan-na-burcie.webp',
+			'Spawarka światłowodowa FIBERLAN ustawiona przy burcie, z dziobem statku i morzem w tle.',
+			'FIBERLAN fibre fusion splicer resting by the rail with the ship’s bow and sea in the background.',
 		),
 		'fujikura' => array(
 			'fujikura-fsm-90r-przygotowanie.webp',
@@ -24,6 +24,9 @@ function fl_equipment_client_assets() {
 
 function fl_equipment_client_image( $asset, $lang, $class ) {
 	list( $file, $alt_pl, $alt_en ) = $asset;
+	if ( 'fl-subhero-visual' === $class ) {
+		$class .= ' fl-equipment-scene';
+	}
 	return fiberlan_image_block( $file, fl_text( $lang, $alt_pl, $alt_en ), $class . ' is-style-fiberlan-full' );
 }
 
@@ -75,10 +78,22 @@ function fl_refresh_client_equipment( &$block, $lang, $assets, $role = '' ) {
 	$type = $block['blockName'];
 	$wanted_class = 'hero' === $role ? 'fl-subhero-visual' : 'fl-section-image';
 	if ( isset( $assets[ $role ] ) && 'core/image' === $type && fl_layout_has_class( $block, $wanted_class ) ) {
+		if ( 'hero' === $role && ! fl_media_is_placeholder( $block ) ) {
+			$tag = new WP_HTML_Tag_Processor( $block['innerHTML'] );
+			$src = $tag->next_tag( 'img' ) ? (string) $tag->get_attribute( 'src' ) : '';
+			$file = wp_basename( (string) wp_parse_url( $src, PHP_URL_PATH ) );
+			if ( ! preg_match( '/^(?:fujikura-fsm-90r-komora|spawarka-fiberlan-(?:wyciecie|transparent))(?:-(?:scaled|\d+))*\.webp$/D', $file ) ) {
+				return;
+			}
+			if ( 'none' !== ( $block['attrs']['linkDestination'] ?? 'none' ) || ! empty( $block['attrs']['href'] )
+				|| false !== strpos( $block['innerHTML'], '<figcaption' ) ) {
+				return;
+			}
+		}
 		$block = parse_blocks( fl_equipment_client_image( $assets[ $role ], $lang, $wanted_class ) )[0];
 		return;
 	}
-	if ( 'viavi' === $role && 'core/paragraph' === $type ) {
+	if ( 'viavi' === $role && isset( $assets['viavi'] ) && 'core/paragraph' === $type ) {
 		$corrections = array(
 			'Dwa przyrządy VIAVI pozwalają nam testować' => 'Dwa zestawy VIAVI SmartClass Fiber MPOLx pozwalają nam testować',
 			'Our two VIAVI instruments test' => 'Our two VIAVI SmartClass Fiber MPOLx sets test',
@@ -95,7 +110,7 @@ function fl_refresh_client_equipment( &$block, $lang, $assets, $role = '' ) {
 
 add_action( 'admin_init', static function () {
 	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! function_exists( 'fiberlan_image_block' )
-		|| version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.0', '<' ) ) {
+		|| version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.1', '<' ) ) {
 		return;
 	}
 	foreach ( array( 'pl', 'en' ) as $lang ) {
@@ -119,6 +134,27 @@ add_action( 'admin_init', static function () {
 		}
 	}
 }, 95 );
+
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! function_exists( 'fiberlan_image_block' )
+		|| ! is_readable( get_theme_file_path( 'assets/media/spawarka-fiberlan-na-burcie.webp' ) ) ) {
+		return;
+	}
+	foreach ( array( 'pl', 'en' ) as $lang ) {
+		$id = fl_page_id( 'equipment', $lang );
+		if ( $id ) {
+			fl_save_managed_page( $id, $lang, 'equipment', '_fl_equipment_photo_4171', static function ( $post, $lang ) {
+				$blocks = parse_blocks( $post->post_content );
+				$assets = array( 'hero' => fl_equipment_client_assets()['hero'] );
+				foreach ( $blocks as &$block ) {
+					fl_refresh_client_equipment( $block, $lang, $assets );
+				}
+				unset( $block );
+				return serialize_blocks( $blocks );
+			} );
+		}
+	}
+}, 96 );
 
 add_action( 'enqueue_block_assets', static function () {
 	if ( is_admin() ) {
