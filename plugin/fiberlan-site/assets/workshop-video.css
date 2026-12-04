@@ -1,33 +1,67 @@
+/* 4.17.2 — align the workshop story with the site's full-width service sections. */
 .fl-workshop-section {
   background: #eaf0f6;
+  padding-block: clamp(2.25rem, 3.5vw, 4rem);
 }
 
-.fl-workshop-layout {
+.fl-workshop-section > .fl-shell.fl-workshop-layout {
   display: grid;
-  grid-template-columns: minmax(0, 33rem) minmax(0, 16rem);
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 28vw, 24rem);
   align-items: center;
-  justify-content: center;
-  gap: clamp(1.5rem, 6vw, 6rem);
+  justify-content: stretch;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  width: min(calc(100% - 2 * var(--fl-gutter, 1.125rem)), var(--fl-width, 88rem));
+  max-width: var(--fl-width, 88rem);
+  margin-inline: auto;
+}
+
+.fl-workshop-layout > .fl-workshop-copy {
+  justify-self: start;
+  align-self: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 43rem;
+  margin: 0;
+  text-align: left;
+}
+
+.fl-workshop-copy > h2 {
+  margin: 0;
+  max-width: 23ch;
+  font-size: clamp(1.9rem, 2.8vw, 3rem);
+  line-height: 1.13;
+  text-align: left;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .fl-workshop-copy > p {
-  margin-block-start: .8rem;
-  line-height: 1.65;
+  margin-block: 1rem 0;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.7;
+  text-align: left;
 }
 
 .fl-workshop-layout > .fl-workshop-video {
   inline-size: 100%;
-  max-inline-size: 16rem;
+  max-inline-size: none;
+  min-inline-size: 0;
   margin: 0;
-  justify-self: center;
+  padding: 0;
+  justify-self: stretch;
 }
 
 .fl-workshop-video video {
   display: block;
   inline-size: 100%;
+  max-inline-size: 100%;
   block-size: auto;
+  max-block-size: none;
   aspect-ratio: auto 320 / 568;
-  border-radius: .75rem;
+  object-fit: contain;
+  border-radius: .65rem;
   background: #071b2a;
   box-shadow: 0 .75rem 1.9rem #0a233238;
 }
@@ -39,8 +73,16 @@
   text-align: center;
 }
 
-@media (max-width: 46rem) {
-  .fl-workshop-layout {
+@media (max-width: 52rem) {
+  .fl-workshop-section > .fl-shell.fl-workshop-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+  }
+  .fl-workshop-layout > .fl-workshop-copy {
+    max-width: 43rem;
+  }
+  .fl-workshop-layout > .fl-workshop-video {
+    max-inline-size: 24rem;
+    justify-self: center;
   }
 }

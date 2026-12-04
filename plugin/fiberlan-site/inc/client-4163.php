@@ -96,3 +96,20 @@ add_action( 'admin_init', static function () {
 		update_option( 'fl_client_4163_complete', true, false );
 	}
 }, 80 );
+
+
+/** 4.17.2: replace the old service photo in already installed PL/EN pages. */
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! function_exists( 'fiberlan_image_block' )
+		|| version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.2', '<' ) ) {
+		return;
+	}
+	foreach ( array( 'pl', 'en' ) as $lang ) {
+		$id = fl_page_id( 'services', $lang );
+		if ( $id ) {
+			fl_save_managed_page( $id, $lang, 'services', '_fl_repair_photo_4172', static function ( $post, $lang ) {
+				return serialize_blocks( fl_update_client_photos( parse_blocks( $post->post_content ), 'services', $lang ) );
+			} );
+		}
+	}
+}, 95 );

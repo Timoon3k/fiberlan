@@ -149,3 +149,7 @@ Logo CD PROJEKT RED jest aktualnym czerwonym SVG z oficjalnej witryny spółki (
 ## 4.13.2 — wykrywanie Suisse Intl
 
 Aktualizacja samego motywu: rozpoznaje zainstalowane odmiany w Bibliotece fontów WordPress oraz oryginalne nazwy WOFF2/WOFF w uploads/fiberlan-fonts i uploads/fonts (również podfoldery do dwóch poziomów). Panel FIBERLAN pokazuje faktycznie wykryte nazwy, grubości, źródło i URL. Nie wymaga ponownego importu mediów ani zmiany nazw. Zalecane WOFF2 Regular i SemiBold; używaj plików z własnej licencji. Wyczyść cache po aktualizacji.
+
+## 4.17.2 — serwis 24/7 i film warsztatowy
+
+W Usługach PL/EN fotografia 24/7 wykorzystuje dostarczone wcześniej zdjęcie prac telekomunikacyjnych w terenie (`realizacje-telekomunikacja.webp`, proporcje 4:3). Zdjęcie i CTA zachowują naprzemienny układ na desktopie, a na telefonie są wyświetlane jeden pod drugim. Przygotowanie włókien do spawania: nagłówek i tekst wyrównane do lewej, sekcja na szerokość głównego kontenera, pionowy film do 24rem bez deformacji lub obcinania obrazu, zachowane oryginalne nagranie, sterowanie i podpis. Po aktualizacji motywu oraz Core do 4.17.2 otwórz panel administratora (zamknij edytor Usług, aby migracja mogła się wykonać) i wyczyść cache. Nie trzeba importować zdjęć na nowo. Zrób kopię bazy przed aktualizacją.

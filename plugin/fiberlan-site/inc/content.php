@@ -190,9 +190,9 @@ function fl_marine_photo( $lang, $class ) {
 }
 
 function fl_repair_photo( $lang, $class ) {
-	return fiberlan_image_block( 'technik-spawanie-swiatlowodow.webp',
-		fl_text( $lang, 'Technik FIBERLAN pracuje przy spawarce światłowodowej na pomoście.',
-			'A FIBERLAN technician working with a fibre fusion splicer on a deck.' ), $class );
+	return fiberlan_image_block( 'realizacje-telekomunikacja.webp',
+		fl_text( $lang, 'Technicy podczas prac telekomunikacyjnych przy studni kablowej w terenie.',
+			'Technicians carrying out telecommunications work at a street cable chamber.' ), $class );
 }
 
 function fl_services_content( $lang, $title ) {
