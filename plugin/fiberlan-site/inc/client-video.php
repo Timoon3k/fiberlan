@@ -33,14 +33,13 @@ function fl_insert_workshop_video( $content, $lang ) {
 	return $content . "\n" . $markup;
 }
 
-add_action( 'init', static function () {
-	wp_enqueue_block_style( 'core/video', array(
-		'handle' => 'fl-workshop-video',
-		'src'    => plugins_url( 'assets/workshop-video.css', FL_SITE_DIR . '/fiberlan-site.php' ),
-		'path'   => FL_SITE_DIR . '/assets/workshop-video.css',
-		'ver'    => FL_SITE_VERSION,
-	) );
-} );
+// Load both scoped layout fixes on the public page and inside Gutenberg.
+// The repair row also works when an editor removes the workshop video.
+add_action( 'enqueue_block_assets', static function () {
+	wp_enqueue_style( 'fl-workshop-video',
+		plugins_url( 'assets/workshop-video.css', FL_SITE_DIR . '/fiberlan-site.php' ),
+		array(), FL_SITE_VERSION );
+}, 30 );
 
 add_action( 'admin_init', static function () {
 	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {

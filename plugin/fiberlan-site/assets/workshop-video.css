@@ -86,3 +86,70 @@
     justify-self: center;
   }
 }
+
+/* 4.17.2 — service 24/7: coherent image, heading and CTA on every viewport.
+   The new field photograph is natively 4:3. It fills the frame without stretching. */
+#serwis .fl-repair-row:has(> .fl-section-image) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "copy photo" "action photo";
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  gap: 1rem clamp(1.75rem, 4.8vw, 5rem);
+}
+#serwis.fl-service-section-reversed .fl-repair-row:has(> .fl-section-image) {
+  grid-template-areas: "photo copy" "photo action";
+}
+#serwis .fl-repair-row:has(> .fl-section-image) > .fl-split-copy {
+  grid-area: copy;
+  align-self: end;
+  min-width: 0;
+  margin: 0;
+}
+#serwis .fl-repair-row:has(> .fl-section-image) > .fl-split-copy h2 {
+  margin: 0;
+  text-align: left;
+}
+#serwis .fl-repair-row:has(> .fl-section-image) > .fl-actions {
+  grid-area: action;
+  align-self: start;
+  justify-content: flex-start;
+  margin: 0;
+}
+#serwis .fl-repair-row:has(> .fl-section-image) > .fl-section-image {
+  grid-area: photo;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: .3rem;
+  background: transparent;
+}
+#serwis .fl-repair-row > .fl-section-image picture {
+  display: block;
+  width: 100%;
+}
+#serwis .fl-repair-row > .fl-section-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 48rem) {
+  #serwis .fl-repair-row:has(> .fl-section-image),
+  #serwis.fl-service-section-reversed .fl-repair-row:has(> .fl-section-image) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "action" "photo";
+    grid-template-rows: auto auto auto;
+    gap: 1.2rem;
+  }
+  #serwis .fl-repair-row:has(> .fl-section-image) > :is(.fl-split-copy,.fl-actions) {
+    align-self: start;
+  }
+}

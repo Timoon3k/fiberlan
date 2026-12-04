@@ -101,7 +101,7 @@ add_action( 'admin_init', static function () {
 /** 4.17.2: replace the old service photo in already installed PL/EN pages. */
 add_action( 'admin_init', static function () {
 	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! function_exists( 'fiberlan_image_block' )
-		|| version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.2', '<' ) ) {
+		|| version_compare( wp_get_theme( get_template() )->get( 'Version' ), '4.17.1', '<' ) ) {
 		return;
 	}
 	foreach ( array( 'pl', 'en' ) as $lang ) {
