@@ -90,14 +90,16 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 		( $theme_original && $workbench_asset === $filename ) || $legacy_workbench || $workbench_attachment
 	);
 	if ( $workbench ) {
-		if ( $legacy_workbench ) {
-			$image->set_attribute( 'src', get_theme_file_uri( $asset_path ) );
-		}
+		$version = wp_get_theme( get_template() )->get( 'Version' );
+		$standard = add_query_arg( 'ver', $version, get_theme_file_uri( $asset_path ) );
+		$wide = get_theme_file_uri( 'assets/media/fiberlan-hero-fujikura-1800.webp' );
+		$image->set_attribute( 'src', $standard );
+		$image->set_attribute( 'srcset', $standard . ' 900w, ' . $wide . ' 1800w' );
 		$image->set_attribute( 'width', '900' );
 		$image->set_attribute( 'height', '478' );
 		$image->set_attribute( 'loading', 'eager' );
 		$image->set_attribute( 'fetchpriority', 'high' );
-		$image->set_attribute( 'sizes', '(max-width: 52rem) 100vw, 58vw' );
+		$image->set_attribute( 'sizes', '(max-width: 52rem) 100vw, min(58vw, 68rem)' );
 		$figure = new WP_HTML_Tag_Processor( $image->get_updated_html() );
 		if ( ! $figure->next_tag( 'figure' ) ) {
 			return $figure->get_updated_html();
