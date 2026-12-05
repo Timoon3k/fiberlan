@@ -376,7 +376,7 @@ function fl_media_can_replace( $block, $context, $asset ) {
 	$starter = get_option( 'fiberlan_starter_media', array() );
 	// Bundled release photographs are replaced only by the matching library copy.
 	$bundled = array(
-		'home:hero' => 'fujikura-fsm-90r-na-blacie.webp',
+		'home:hero' => 'fiberlan-hero-fujikura.webp',
 		'home:project:datacenter' => 'realizacje-datacenter.webp',
 		'home:project:telecom' => 'realizacje-telekomunikacja.webp',
 		'home:project:marine' => 'realizacje-stocznie.webp',

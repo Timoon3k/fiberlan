@@ -79,6 +79,38 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 	$same_attachment = $id && isset( $original[ $filename ] ) && $id === (int) $original[ $filename ]
 		&& $src === wp_get_attachment_image_url( $id, 'full' );
 	$theme_original = $src && $src === get_theme_file_uri( 'assets/media/' . $filename );
+	$workbench_asset = 'fiberlan-hero-fujikura.webp';
+	$asset_path = 'assets/media/' . $workbench_asset;
+	$legacy_workbench = str_ends_with( (string) wp_parse_url( $src, PHP_URL_PATH ), '/fiberlan-site/assets/' . $workbench_asset );
+	$workbench_attachment = 'fl-hero-figure' === $class && $id && $src === wp_get_attachment_image_url( $id, 'full' ) && (
+		$id === absint( get_option( 'fl_hero_media_4177', 0 ) ) ||
+		( $filename === $workbench_asset && get_post_meta( $id, '_fl_media_hash', true ) )
+	);
+	$workbench = 'fl-hero-figure' === $class && (
+		( $theme_original && $workbench_asset === $filename ) || $legacy_workbench || $workbench_attachment
+	);
+	if ( $workbench ) {
+		if ( $legacy_workbench ) {
+			$image->set_attribute( 'src', get_theme_file_uri( $asset_path ) );
+		}
+		$image->set_attribute( 'width', '900' );
+		$image->set_attribute( 'height', '478' );
+		$image->set_attribute( 'loading', 'eager' );
+		$image->set_attribute( 'fetchpriority', 'high' );
+		$image->set_attribute( 'sizes', '(max-width: 52rem) 100vw, 58vw' );
+		$figure = new WP_HTML_Tag_Processor( $image->get_updated_html() );
+		if ( ! $figure->next_tag( 'figure' ) ) {
+			return $figure->get_updated_html();
+		}
+		$figure->add_class( 'fl-hero-workbench' );
+		$markup = $figure->get_updated_html();
+		$end = strrpos( $markup, '</figure>' );
+		if ( false !== $end && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' )
+			&& false === strpos( $markup, 'wp-lightbox-container' ) && false === strpos( $markup, '<a ' ) ) {
+			$markup = substr_replace( $markup, fiberlan_splicer_details( true ), $end, 0 );
+		}
+		return $markup;
+	}
 	$camera = 'fujikura-fsm-90r-na-blacie.webp';
 	$full_scene = 'fl-hero-figure' === $class && (
 		( $theme_original && $filename === $camera ) ||

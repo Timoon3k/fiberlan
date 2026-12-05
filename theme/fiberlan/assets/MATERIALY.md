@@ -27,6 +27,8 @@ W katalogu sprzętu maska `diagrams/fluke-versiv-mask.svg` pokazuje na przezrocz
 
 Na stronie głównej położenie kadru Fujikury FSM‑90R i kontrast reguluje CSS. Zdjęcie zachowuje rzeczywisty blat i cienie sprzętu. Nagłówek „Sprzęt” pokazuje pełny kadr spawarki ustawionej przy burcie.
 
+Wersja 4.17.8 pokazuje w hero plik `fiberlan-hero-fujikura.webp` z wydania Core 4.17.7. Jest to kompozycja z zamkniętą pokrywą Fujikury i rozmytym regałem. Plik zachowuje oryginalne wymiary 900 × 478 px, a motyw dopasowuje go do szerokości ekranu.
+
 Flagi w przełączniku języka to warianty PNG flag państwowych z Wikimedia Commons. [Polska](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) · [Wielka Brytania](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom.svg)
 
 ## Wariant fotograficzny 4.6

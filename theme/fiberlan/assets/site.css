@@ -2315,6 +2315,56 @@ body:has(.cky-consent-container:not(.cky-hide,[hidden]),.cky-modal.cky-modal-ope
   }
 }
 
+/* Keep the approved workbench scene in its original proportions. */
+.fl-hero:has(.fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide)) {
+  background: #0a2130;
+}
+.fl-hero:has(.fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide))::before {
+  opacity: .46;
+  background-position: 64% 48%;
+}
+.fl-hero:has(.fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide))::after {
+  background: linear-gradient(90deg, #0a2130 12%, #0a2130ee 31%, #0a213073 58%, #0a2130aa);
+}
+.fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.fl-hero-figure.fl-hero-workbench img {
+  aspect-ratio: 900 / 478;
+  object-fit: contain;
+  object-position: right center;
+}
+@media (min-width: 52.01rem) {
+  .fl-hero-grid:has(.fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide)) {
+    position: static;
+    min-height: clamp(24.5rem, 30.7vw, 36rem);
+    padding-block: clamp(2.4rem, 4vw, 4.8rem);
+  }
+  .fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(58%, 68rem);
+  }
+  .fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) img {
+    height: 100%;
+    mask-image: linear-gradient(90deg, transparent, #000 15%);
+  }
+}
+@media (max-width: 52rem) {
+  .fl-hero-grid:has(.fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide)) {
+    gap: 1.15rem;
+    padding-bottom: 0;
+  }
+  .fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) {
+    margin-inline: calc(-1 * var(--fl-gutter));
+  }
+  .fl-hero-workbench:not(.is-style-fiberlan-full,.is-style-fiberlan-wide) img {
+    mask-image: linear-gradient(180deg, transparent, #000 12%);
+  }
+}
+
 /* Alternate text and image according to the current Gutenberg block order. */
 .fl-service-section.fl-alternate:not(#data-center) {
   background-color: transparent;

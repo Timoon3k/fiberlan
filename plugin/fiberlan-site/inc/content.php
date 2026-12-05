@@ -497,6 +497,7 @@ function fl_home_content( $lang, $existing = '' ) {
 			'Profesjonalne usługi telekomunikacyjne' => 'Professional telecommunications services',
 			'Łączymy, instalujemy i mierzymy sieci światłowodowe dla firm, przemysłu i centrów danych. Pracujemy w Polsce i za granicą.' => 'We splice, install and test fibre optic networks for businesses, industrial facilities and data centres in Poland and abroad.',
 			'Spawarka taśmowa Fujikura FSM-90R z obcinarką CT50 i stripperem RS03.' => 'Fujikura FSM-90R ribbon fusion splicer with a CT50 cleaver and RS03 ribbon stripper.',
+			'Spawarka taśmowa Fujikura FSM-90R z zamkniętą pokrywą i akcesoriami na blacie.' => 'Fujikura FSM-90R ribbon fusion splicer with its cover closed and accessories on the workbench.',
 			'20 lat doświadczenia' => '20 years of experience',
 			'Działamy od 2006 roku' => 'Operating since 2006',
 			'Polska i świat' => 'Poland and abroad',

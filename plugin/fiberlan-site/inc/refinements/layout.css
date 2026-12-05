@@ -1,0 +1,95 @@
+/* Scoped to the managed About page. No animation, transform or transition overrides. */
+body.fl4176-page-about .fl-section:has(> .fl-about-story) {
+  background: #192630;
+  color: #f5f7fa;
+  padding-block: clamp(2.5rem,5vw,4.75rem);
+}
+body.fl4176-page-about .fl-section > .fl-shell.fl-about-story {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(1.75rem,5vw,5rem);
+  align-items: center;
+  grid-auto-rows: auto;
+}
+body.fl4176-page-about .fl-about-story > .fl-team-photo {
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 25rem);
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+body.fl4176-page-about .fl-about-story .fl-team-photo :is(img,picture) {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 29rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: .25rem;
+}
+body.fl4176-page-about .fl-about-story :is(h2,h3,p,li,figcaption) { color: #f5f7fa; }
+body.fl4176-page-about .fl-about-story a { color: #a9ccff; }
+body.fl4176-page-about .fl-about-story-copy > h2 { font-size: clamp(1.65rem,2.4vw,2.6rem); max-width: none; line-height: 1.15; }
+body.fl4176-page-about .fl-about-story-copy p { color: #e2e8ef; max-width: 65ch; line-height: 1.7; }
+body.fl4176-page-about .fl-about-story-copy > * + * { margin-block-start: 1rem; }
+/* Existing 20-years / strengths section: compact milestone and a two-column grid. */
+body.fl4176-page-about .fl-section:has(.fl-open-info) .fl-split {
+  grid-template-columns: minmax(0,.52fr) minmax(0,1.48fr);
+  gap: clamp(1.5rem,4vw,4rem);
+  align-items: center;
+}
+body.fl4176-page-about .fl-section:has(.fl-open-info) .fl-milestone-number {
+  font-size: clamp(4.5rem,8vw,7.25rem);
+}
+body.fl4176-page-about .fl-ribbon-copy:has(> .fl-open-info) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+}
+body.fl4176-page-about .fl-ribbon-copy:has(> .fl-open-info) > :not(.fl-open-info) { grid-column: 1/-1; }
+body.fl4176-page-about .fl-ribbon-copy > .fl-open-info {
+  border: 1px solid #ccd7e2;
+  border-radius: .35rem;
+  background: #f5f7fa;
+  padding: clamp(1rem,1.6vw,1.6rem);
+  margin: 0;
+  min-width: 0;
+}
+body.fl4176-page-about .fl-open-info h3 { font-size: clamp(1.1rem,1.3vw,1.4rem); line-height: 1.25; }
+body.fl4176-page-about .fl-open-info p { line-height: 1.6; margin-bottom: 0; }
+@media (max-width: 60rem) {
+  body.fl4176-page-about .fl-section:has(.fl-open-info) .fl-split { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 48rem) {
+  body.fl4176-page-about .fl-section > .fl-shell.fl-about-story,
+  body.fl4176-page-about .fl-ribbon-copy:has(> .fl-open-info) { grid-template-columns: minmax(0,1fr); gap: 1.35rem; }
+  body.fl4176-page-about .fl-about-story > .fl-team-photo,
+  body.fl4176-page-about .fl-about-story > :not(.fl-team-photo) { grid-row: auto; grid-column: 1; }
+  body.fl4176-page-about .fl-about-story .fl-team-photo img { max-height: 23rem; }
+}
+/* Measurements: only the identified measurement section. */
+.fl4176-measurements :is(.wp-block-image,.wp-block-gallery) img { cursor: zoom-in; }
+.fl4176-measurements .wp-block-image img { object-fit: contain; }
+.fl4176-measure-dialog {
+  box-sizing: border-box; position: fixed; inset: 0; width: min(96vw, 110rem); max-width: none;
+  height: min(94dvh, 80rem); max-height: none; margin: auto; padding: 0;
+  border: 1px solid #455364; border-radius: .5rem; background: #17212b; color: #fff;
+  overflow: hidden;
+}
+.fl4176-measure-dialog[open] { display: flex; flex-direction: column; }
+.fl4176-measure-dialog::backdrop { background: rgba(8,15,23,.9); }
+.fl4176-measure-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; padding: .65rem; flex: 0 0 auto; }
+.fl4176-measure-toolbar :is(button,a) { font: inherit; font-size: .9rem; color: #fff; background: #2d4053; border: 1px solid #64748b; border-radius: .25rem; padding: .5rem .75rem; text-decoration: none; cursor: pointer; }
+.fl4176-measure-toolbar :is(button,a):focus-visible { outline: 2px solid #a9ccff; outline-offset: 2px; }
+.fl4176-measure-stage { flex: 1 1 0; min-height: 0; min-width: 0; overflow: auto; padding: .65rem; display: grid; place-items: center; }
+.fl4176-measure-stage img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; aspect-ratio: auto; }
+.fl4176-measure-stage.is-original { display: block; }
+.fl4176-measure-stage.is-original img { width: auto; height: auto; max-width: none; max-height: none; margin: auto; }
+@media (max-width: 32rem) { .fl4176-measure-toolbar { flex-wrap: wrap; } }

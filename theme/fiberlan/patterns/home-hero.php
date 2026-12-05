@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
-<?php echo fiberlan_image_block( 'fujikura-fsm-90r-na-blacie.webp', 'Spawarka taśmowa Fujikura FSM-90R z obcinarką CT50 i stripperem RS03.', 'fl-hero-figure', 'sprzet' ); ?>
+<?php echo fiberlan_image_block( 'fiberlan-hero-fujikura.webp', 'Spawarka taśmowa Fujikura FSM-90R z zamkniętą pokrywą i akcesoriami na blacie.', 'fl-hero-figure', 'sprzet' ); ?>
 </div>
 <!-- /wp:group -->
 </section>
