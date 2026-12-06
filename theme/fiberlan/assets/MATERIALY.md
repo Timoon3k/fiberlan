@@ -29,6 +29,8 @@ Na stronie głównej położenie kadru Fujikury FSM‑90R i kontrast reguluje CS
 
 Wersja 4.17.9 przywraca szczegóły spawarki, wyświetlacza i akcesoriów z fotografii klienta `FUJIKURA FSM 90R_1.JPG` w archiwum `Produktowe.zip`. Detale dopasowano do położenia urządzeń w zatwierdzonej kompozycji z rozmytym regałem. Motyw wybiera między wersjami WebP 900 × 478 i 1800 × 956 px tego samego kadru.
 
+Interaktywny podgląd 4.18.0 zestawia zdjęcie zamkniętej spawarki `FUJIKURA FSM 90R_1.JPG` z otwartą spawarką `FUJIKURA FSM 90R_2.JPG`. Obrót warstwy pokrywy tworzy animację 3D w CSS. Zbliżenie wyświetlacza to wycinek 1490 × 830 px z pierwszego oryginału, pobierany po wybraniu powiększenia.
+
 Flagi w przełączniku języka to warianty PNG flag państwowych z Wikimedia Commons. [Polska](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) · [Wielka Brytania](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom.svg)
 
 ## Wariant fotograficzny 4.6

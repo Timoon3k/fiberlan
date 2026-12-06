@@ -109,7 +109,7 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 		$end = strrpos( $markup, '</figure>' );
 		if ( false !== $end && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' )
 			&& false === strpos( $markup, 'wp-lightbox-container' ) && false === strpos( $markup, '<a ' ) ) {
-			$markup = substr_replace( $markup, fiberlan_splicer_details( true ), $end, 0 );
+			$markup = substr_replace( $markup, fiberlan_splicer_viewer(), $end, 0 );
 		}
 		return $markup;
 	}
