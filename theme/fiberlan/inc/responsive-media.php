@@ -92,7 +92,7 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 	if ( $workbench ) {
 		$version = wp_get_theme( get_template() )->get( 'Version' );
 		$standard = add_query_arg( 'ver', $version, get_theme_file_uri( $asset_path ) );
-		$wide = get_theme_file_uri( 'assets/media/fiberlan-hero-fujikura-1800.webp' );
+		$wide = add_query_arg( 'ver', $version, get_theme_file_uri( 'assets/media/fiberlan-hero-fujikura-1800.webp' ) );
 		$image->set_attribute( 'src', $standard );
 		$image->set_attribute( 'srcset', $standard . ' 900w, ' . $wide . ' 1800w' );
 		$image->set_attribute( 'width', '900' );
@@ -109,7 +109,7 @@ add_filter( 'render_block_core/image', static function ( $content, $block ) {
 		$end = strrpos( $markup, '</figure>' );
 		if ( false !== $end && 'none' === ( $block['attrs']['linkDestination'] ?? 'none' )
 			&& false === strpos( $markup, 'wp-lightbox-container' ) && false === strpos( $markup, '<a ' ) ) {
-			$markup = substr_replace( $markup, fiberlan_splicer_viewer(), $end, 0 );
+			$markup = substr_replace( $markup, fiberlan_splicer_details( true ), $end, 0 );
 		}
 		return $markup;
 	}

@@ -13,7 +13,6 @@ require_once __DIR__ . '/inc/media.php';
 require_once __DIR__ . '/inc/home-projects.php';
 require_once __DIR__ . '/inc/photography.php';
 require_once __DIR__ . '/inc/starter.php';
-require_once __DIR__ . '/inc/splicer-viewer.php';
 require_once __DIR__ . '/inc/responsive-media.php';
 require_once __DIR__ . '/inc/customize-hero.php';
 require_once __DIR__ . '/inc/typography.php';
