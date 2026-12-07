@@ -240,7 +240,7 @@
 	const targets = [
 		'.fl-section-head', '.fl-fact', '.fl-service-card', '.fl-project-intro', '.fl-project-card',
 		'.fl-split-copy', '.fl-section-image', '.fl-equipment-copy', '.fl-team-photo', '.fl-about-story-copy',
-		'.fl-milestone', '.fl-ribbon-copy', '.fl-reviews-intro', '.fl-reviews-widget',
+		'.fl-tenure', '.fl-milestone:not(.fl-tenure .fl-milestone)', '.fl-ribbon-copy', '.fl-reviews-intro', '.fl-reviews-widget',
 		'.fl-contact-sidebar', '.fl-form-panel', '.fl-case-grid > article', '.fl-project-feature',
 		'.fl-project-gallery > figure', '.fl-operator-badges > p', '.fl-case-illustration figure',
 		'.fl-section :is(.fl-reading,.fl-wide,.fl-shell) > h2', '.fl-equipment-intro',
@@ -295,7 +295,8 @@
 	}
 	window.addEventListener('hashchange', showAnchor);
 
-	const number = main.querySelector('.fl-milestone-number');
+	// The anniversary plate and field journal show the full tenure from the first paint.
+	const number = main.querySelector('.fl-milestone-number:not(.fl-tenure .fl-milestone-number)');
 	// Only animate a plain integer. Rich text and numbers with editorial formatting keep their original markup.
 	const countText = number?.childNodes.length === 1 && number.firstChild.nodeType === Node.TEXT_NODE ? number.textContent : '';
 	let counter, stopCount;
