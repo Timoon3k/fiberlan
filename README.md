@@ -1,9 +1,9 @@
-# FIBERLAN 4.17.2
+# FIBERLAN 4.20.0 — FI-3000 i intro 20 lat
 
-Aktualizacja sekcji serwis 24/7 i filmu warsztatowego PL/EN.
+Baza: Core 4.17.7. Bez wcześniejszych wariantów jubileuszowych. Main pozostaje bez zmian.
 
-**Wystarczy zaktualizować wtyczkę `fiberlan-site.zip` do 4.17.2.** Motyw bazowy i potomny pozostają w wersji 4.17.1. Pozostałe paczki i podglądy pochodzą z 4.17.1 i nie wymagają aktualizacji. Nie importuj ponownie zdjęć.
+1. Zainstaluj `fiberlan-site.zip` jako aktualizację istniejącej wtyczki FIBERLAN Core (nie osobną wtyczkę). Motywu nie zmieniaj.
+2. W kokpicie WordPress przejdź do **Narzędzia → FIBERLAN — zdjęcia i intro**. Wybierz oba oryginalne zdjęcia z paczki dostarczonej w rozmowie (hero: Fujikura, fi: FiberInspector). Zapisz. Zdjęcia zostaną zaimportowane do mediów i bloków Gutenberg PL/EN. Sprawdź status czterech stron. Paczka GitHub zawiera kod, ale nie nowe zdjęcia — można je także dołączyć przed instalacją do `fiberlan-site/assets/`.
+3. Wyczyść cache. Intro trwa 2,7 s, raz na sesję na stronie głównej; można je pominąć i wyłączyć z panelu. Aby powtórzyć test dodaj `?intro=1` do adresu strony głównej. Zmniejszony ruch jest respektowany.
 
-Zrób kopię bazy. Zamknij edytor Usług, zaktualizuj wtyczkę, otwórz panel administratora i wyczyść LiteSpeed Cache. Migracja podmienia zdjęcie serwisu na obu stronach językowych; film i pozostałe treści pozostają.
-
-Kod źródłowy: https://github.com/Timoon3k/fiberlan/commit/82d223c91abdfc4b3f615a62d85854a8c9c2c03c
+Źródła nowych modułów: `patch/fiberlan-site/`. Zachowano pozostałe pliki Core 4.17.7; starsze paczki motywu są archiwalne. Przed produkcją zalecany test na kopii witryny.
